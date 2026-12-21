@@ -69,7 +69,7 @@ limpar os dados do navegador, use o **código de backup** dentro do jogo
 ## Estrutura
 
 - `index.html` — o jogo inteiro (telas, estilo e motor)
-- `vozes/` — as falas gravadas dos pets (817 áudios)
+- `vozes/` — as falas gravadas dos pets (816 áudios)
 
 Feito por **Iago Altino**, contador em busca da primeira oportunidade em
 auditoria/controladoria.
