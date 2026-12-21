@@ -8289,6 +8289,10 @@ function startEngine(){
       renderDuelBar(oppStart.nome+": "+comNome(falaDe(oppStart,"provoca")));
       animarFalando($("duelSpeech"), $("duelSpeech").textContent);
     }else renderDuelBar();
+    if(player.streak>=3){
+      $("streakFireText").textContent = "Sequência de "+player.streak+"!";
+      $("streakFire").classList.add("show");
+    }else $("streakFire").classList.remove("show");
     show(gameEl);
     sndChar(ch.id);
     if(game.duel) sndChar(game.duel.oppId, .5);
@@ -8846,6 +8850,7 @@ function startEngine(){
         var pts = Number(b.dataset.pts);
         game.dissPontos += pts;
         var acertou = pts >= 12.5;
+        registrarSequencia(acertou, false); // prova: conta pra sequência, sem dança
         player.stats.hits += acertou ? 1 : 0;
         player.stats.errors += acertou ? 0 : 1;
         if(pts < 25) game.errors.push({q:questionLabel(q), a:"Ver gabarito comentado da dissertativa", exp:q.exp});
@@ -8875,6 +8880,7 @@ function startEngine(){
       // Prova: registra sem revelar nada. Gabarito comentado só na entrega.
       if(isCorrect){ game.hits++; game.streak++; game.bestStreak = Math.max(game.bestStreak, game.streak); }
       else { game.streak = 0; game.errors.push({q:questionLabel(q), a:correctLabel, exp:q.exp}); }
+      registrarSequencia(isCorrect, false); // conta pra sequência, sem dança: não revela o gabarito
       player.stats.hits += isCorrect ? 1 : 0;
       player.stats.errors += isCorrect ? 0 : 1;
       player.stats.bestStreak = Math.max(player.stats.bestStreak, game.streak);
@@ -8911,8 +8917,7 @@ function startEngine(){
       game.hits++;
       game.streak++;
       game.bestStreak = Math.max(game.bestStreak, game.streak);
-      player.stats.bestStreak = Math.max(player.stats.bestStreak, game.streak);
-      player.streak = game.streak;
+      registrarSequencia(true, false); // a dança sai logo abaixo, junto da fala do pet
       var bonus = Math.min(game.streak-1, 5) * 2;
       if(ch.id==="cofre") bonus *= 2;
       var pontos = game.diff.pontos + bonus;
@@ -8926,20 +8931,20 @@ function startEngine(){
       game.sessionCoins += moedas;
       player.xp += xp;
       player.moedas += moedas;
-      sndOk(game.streak);
+      sndOk(player.streak);
       fb.className = "feedback show ok";
       fb.innerHTML = "<span class='fb-title'>"+pick(PRAISE)+
         " <span class='xp-gain'>+"+xp+" XP</span> <span class='coin-gain'>+"+moedas+" moedas</span></span>"+q.exp;
-      if(game.streak>=5){
+      if(player.streak>=5){
         say(ch.som+" "+pick(ch.sequencias), "em chamas", "happy");
         sndChar(ch.id, .22);
         animarPet($("companionFace"), "pet-celebrate", 1600);
-        if(game.streak%5===0 && !game.isReview) streakDance(game.streak);
+        if(player.streak%5===0) streakDance(player.streak);
       }
-      else if(game.streak>=3) say(ch.som+" "+pick(ch.acerto), "orgulhoso(a)", "proud");
+      else if(player.streak>=3) say(ch.som+" "+pick(ch.acerto), "orgulhoso(a)", "proud");
       else say(ch.som+" "+pick(ch.acerto), "alegre", "happy");
-      if(game.streak>=3){
-        $("streakFireText").textContent = "Sequência de "+game.streak+"!";
+      if(player.streak>=3){
+        $("streakFireText").textContent = "Sequência de "+player.streak+"!";
         $("streakFire").classList.add("show");
       }
     }else{
@@ -8952,7 +8957,7 @@ function startEngine(){
         // sequência sobrevive
       }else{
         game.streak = 0;
-        player.streak = 0;
+        registrarSequencia(false);
         $("streakFire").classList.remove("show");
       }
       btn.classList.add("wrong");
@@ -9468,12 +9473,31 @@ function startEngine(){
 
 
   /* ==================== DANÇA DA SEQUÊNCIA ====================
+     A sequência é do JOGADOR (player.streak), não da partida: ela
+     atravessa fases da trilha, partidas e modos — 4 acertos no fim
+     de uma fase + 1 no começo da próxima já são 5 seguidos e a
+     dança aparece. Antes ela zerava a cada partida (game.streak) e
+     ainda era excluída na Revisão dos Erros e no duelo online, então
+     muita sequência de verdade passava sem comemoração. Só a prova
+     (CRC/EQT) conta sem dançar: comemorar ali revelaria o gabarito.
      A cada 5 acertos seguidos, o pet que você tá usando invade a
      tela dançando estilo Fortnite: coreografia articulada por
      partes do corpo (braços no floss, perninhas marcando o passo,
      corpo balançando e cabeça no ritmo), confetes e parabéns.
      Toca na tela pra fechar; sozinha ela sai em poucos segundos. */
   var streakDanceTimer = null;
+  /* Registra um acerto/erro na sequência do jogador. Com dancar,
+     a cada múltiplo de 5 o pet comemora em tela cheia na hora. */
+  function registrarSequencia(acertou, dancar){
+    if(acertou){
+      player.streak++;
+      player.stats.bestStreak = Math.max(player.stats.bestStreak, player.streak);
+      if(dancar && player.streak % 5 === 0) streakDance(player.streak);
+    }else{
+      player.streak = 0;
+    }
+    return player.streak;
+  }
   function streakDance(streak){
     var old = $("streakDance");
     if(old && old.parentNode) old.parentNode.removeChild(old);
@@ -9762,12 +9786,12 @@ function startEngine(){
     var txt = $("gameAssistText");
     if(!txt || !game) return;
     if(isCorrect){
-      setPetMood($("gameLumi"), game.streak>=3 ? "proud" : "happy");
+      setPetMood($("gameLumi"), player.streak>=3 ? "proud" : "happy");
       setPetMood($("gameBoleto"), "curious");
       if(game.isReview)
         txt.innerHTML = "<strong>Lumi:</strong> isso! Erro apagado da lista. Restam <strong>"+reviewCount()+"</strong>.";
-      else if(game.streak>=3)
-        txt.innerHTML = "<strong>Lumi:</strong> sequência de "+game.streak+"! O bônus tá crescendo — e até o Seu Boleto tá quietinho.";
+      else if(player.streak>=3)
+        txt.innerHTML = "<strong>Lumi:</strong> sequência de "+player.streak+"! O bônus tá crescendo — e até o Seu Boleto tá quietinho.";
       else
         txt.innerHTML = "<strong>Lumi:</strong> boa! Se travar na próxima, pede uma ideia que eu acendo.";
     }else{
@@ -10967,10 +10991,11 @@ function startEngine(){
     if(correct){
       online.streak++;
       player.stats.hits++;
-      player.stats.bestStreak = Math.max(player.stats.bestStreak, online.streak);
-      sndOk(online.streak); buzz(18);
+      registrarSequencia(true, true); // a cada 5 seguidos, o pet dança aqui também
+      sndOk(player.streak); buzz(18);
     }else{
       online.streak = 0;
+      registrarSequencia(false);
       player.stats.errors++;
       sndNo(); buzz([40, 50, 40]);
     }
