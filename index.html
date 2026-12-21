@@ -2140,6 +2140,84 @@
   .bubble.falando::after,.end-speech.falando::after,.duel-speech.falando::after{animation:none}
 }
 
+/* ---------- Dificuldade: Fácil · Médio · Difícil · HARD ---------- */
+/* O HARD mora junto das outras dificuldades, no fim da fila. */
+.diff-grid{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){ .diff-grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ .diff-grid{grid-template-columns:1fr} }
+.diff{animation:diffIn .45s cubic-bezier(.2,.9,.3,1.15) backwards}
+.diff:nth-child(2){animation-delay:.06s}
+.diff:nth-child(3){animation-delay:.12s}
+.diff:nth-child(4){animation-delay:.18s}
+@keyframes diffIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.diff.diff-hard{
+  background:#221016;color:#fff5f0;border-color:#0b2b23;
+  outline:3px solid var(--coral);outline-offset:-3px;
+  box-shadow:5px 5px 0 var(--coral);
+}
+.diff.diff-hard .diff-desc{color:#f3d9d2}
+.diff.diff-hard .diff-reward{color:#ffd9a8}
+.diff[data-diff="hard"] .diff-go{background:linear-gradient(180deg,#ff7a1a,var(--coral));color:#fff}
+.diff .diff-flame{
+  width:26px;height:26px;border:none;background:transparent;
+  display:inline-grid;place-items:center;
+  animation:flameFlicker .8s ease-in-out infinite alternate;
+  transform-origin:50% 88%;
+}
+.diff .diff-flame svg{width:24px;height:24px;display:block}
+@keyframes flameFlicker{
+  from{transform:scale(1) rotate(-3deg)}
+  to{transform:scale(1.14,1.22) rotate(3deg)}
+}
+
+/* ---------- Animações do pet: giro, dança, cambalhota e pulinho ---------- */
+/* Perspectiva no palco: sem ela o giro em rotateY vira um amassado
+   chapado (era o bug). Com perspectiva o pet gira de verdade. */
+.fitting-stage,.hero-mascot,.char-face,.companion-face,.end .medal{perspective:720px}
+.char-art.pet-spin,.char-art.pet-dance,.char-art.pet-flip,.char-art.pet-pop{
+  transform-origin:50% 56%;will-change:transform;
+}
+.pet-spin{animation:petSpin .9s cubic-bezier(.28,.72,.32,1) both !important}
+@keyframes petSpin{
+  0%{transform:rotateY(0deg) translateY(0) scale(1,1)}
+  16%{transform:rotateY(-30deg) translateY(3px) scale(1.05,.93)}
+  48%{transform:rotateY(178deg) translateY(-21px) scale(.98,1.04)}
+  76%{transform:rotateY(320deg) translateY(-8px) scale(1,1.02)}
+  90%{transform:rotateY(360deg) translateY(2px) scale(1.04,.95)}
+  100%{transform:rotateY(360deg) translateY(0) scale(1,1)}
+}
+.pet-dance{animation:petDance 1.7s ease-in-out both !important}
+@keyframes petDance{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1,1)}
+  12%{transform:translateY(-13px) rotate(-7deg) scale(.98,1.04)}
+  24%{transform:translateY(2px) rotate(5deg) scale(1.05,.94)}
+  36%{transform:translateY(-15px) rotate(7deg) scale(.98,1.04)}
+  48%{transform:translateY(2px) rotate(-5deg) scale(1.05,.94)}
+  60%{transform:translateY(-13px) rotate(-8deg) scale(.98,1.04)}
+  72%{transform:translateY(2px) rotate(6deg) scale(1.05,.94)}
+  84%{transform:translateY(-9px) rotate(3deg) scale(1,1.02)}
+}
+.pet-flip{animation:petFlip 1s cubic-bezier(.3,.65,.35,1) both !important}
+@keyframes petFlip{
+  0%{transform:rotateX(0deg) translateY(0) scale(1,1)}
+  18%{transform:rotateX(-24deg) translateY(4px) scale(1.05,.92)}
+  52%{transform:rotateX(-196deg) translateY(-24px) scale(.98,1.03)}
+  80%{transform:rotateX(-336deg) translateY(-7px) scale(1,1.01)}
+  92%{transform:rotateX(-360deg) translateY(2px) scale(1.04,.95)}
+  100%{transform:rotateX(-360deg) translateY(0) scale(1,1)}
+}
+.pet-pop{animation:petPop .46s cubic-bezier(.25,1.4,.4,1) both !important}
+@keyframes petPop{
+  0%{transform:translateY(0) scale(1,1)}
+  30%{transform:translateY(3px) scale(1.07,.9)}
+  58%{transform:translateY(-11px) rotate(-2deg) scale(.97,1.05)}
+  82%{transform:translateY(1px) scale(1.03,.97)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+@media (prefers-reduced-motion: reduce){
+  .diff,.diff .diff-flame,.pet-spin,.pet-dance,.pet-flip,.pet-pop{animation:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -2836,7 +2914,7 @@
     </section>
     <div class="section-head">
       <h2>2 · Escolhe a dificuldade</h2>
-      <p>Vale só pra esta partida — na próxima, você escolhe de novo. Toca numa dificuldade e a partida começa na hora.</p>
+      <p>Fácil, Médio, Difícil ou HARD — vale só pra esta partida. Toca numa dificuldade e a partida começa na hora.</p>
     </div>
     <section class="diff-grid" aria-label="Dificuldade">
       <button class="diff" data-diff="facil" aria-pressed="false">
@@ -2848,10 +2926,10 @@
       </button>
       <button class="diff" data-diff="normal" aria-pressed="true">
         <span class="diff-last hidden">Última que você usou</span>
-        <span class="diff-name"><span class="diff-dot" style="background:var(--amber)"></span>Normal</span>
+        <span class="diff-name"><span class="diff-dot" style="background:var(--amber)"></span>Médio</span>
         <span class="diff-desc"></span>
         <span class="diff-reward"></span>
-        <span class="diff-go">Jogar no Normal →</span>
+        <span class="diff-go">Jogar no Médio →</span>
       </button>
       <button class="diff" data-diff="dificil" aria-pressed="false">
         <span class="diff-last hidden">Última que você usou</span>
@@ -2859,6 +2937,13 @@
         <span class="diff-desc"></span>
         <span class="diff-reward"></span>
         <span class="diff-go">Jogar no Difícil →</span>
+      </button>
+      <button class="diff diff-hard" data-diff="hard" aria-pressed="false">
+        <span class="diff-last hidden">Última que você usou</span>
+        <span class="diff-name"><span class="diff-dot diff-flame" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#ffb703" aria-hidden="true"><path d="M12 2.5c1 3.2-1.8 4.6-3.2 6.2C7.3 10.4 6 12 6 14.5A6 6 0 0 0 18 14.5c0-1.8-.7-3.2-1.6-4.6-.5 1-1.2 1.7-2.2 2.1.3-3.4-.6-6.9-2.2-9.5z"/></svg></span>HARD</span>
+        <span class="diff-desc"></span>
+        <span class="diff-reward"></span>
+        <span class="diff-go">Entrar no HARD →</span>
       </button>
     </section>
     <p class="diff-note" id="diffNote" aria-live="polite"></p>
@@ -2869,7 +2954,7 @@
     <div class="game-head">
       <button class="back-btn quit-x" id="quitBtn" aria-label="Sair da lição">✕</button>
       <h2 class="game-title" id="gameTitle">Modo</h2>
-      <span class="game-diff" id="gameDiff">Normal</span>
+      <span class="game-diff" id="gameDiff">Médio</span>
       <div class="game-stats">
         <span class="stat-chip" id="chipScore">0 pts</span>
         <span class="stat-chip" id="chipCoins">
@@ -2954,6 +3039,8 @@
         <div class="equipped-list" id="equippedList"></div>
         <div class="fitting-actions">
           <button id="spinBtn">Pular e girar</button>
+          <button id="danceBtn">Dançar</button>
+          <button id="flipBtn">Cambalhota</button>
           <button id="randomLookBtn">Look surpresa</button>
           <button id="undressBtn">Tirar tudo</button>
         </div>
@@ -3053,7 +3140,6 @@ window.__FB_VOZES__ = {
     "brilha!": "vozes/sol-b12e2d8ba7.m4a",
     "haha, eu ilumino teu razonete e pulo a cada acerto! errou? sem drama: eu explico e a gente segue brilhando!": "vozes/sol-458269b8b4.m4a",
     "oi, {nome}! sou a sol, tua parceira de brilho! bora fechar esse balanço juntinhos, bora bora?": "vozes/sol-6c0e10a56b.m4a",
-    "brilho ligado, sorriso aceso e calculadora na mão: pode mandar a primeira que eu tô animadíssima!": "vozes/sol-ca19f040ec.m4a",
     "isso aí, {nome}! você brilhou mais que eu agora, e olha que eu sou o sol!": "vozes/sol-bced12f5ba.m4a",
     "perfeitooo! débito e crédito em harmonia, do jeitinho que eu adoro!": "vozes/sol-c1177f7191.m4a",
     "acertou! haha, tá virando auditor de verdade, hein? que orgulho!": "vozes/sol-929d80aac6.m4a",
@@ -3678,6 +3764,7 @@ window.__FB_VOZES__ = {
     "não foi dessa vez no online, {nome}.": "vozes/nota-864a760563.m4a",
   },
 };
+
 // @ts-nocheck
 // Motor do jogo portado da versão aprovada, com salvamento automático,
 // Modo Prova CRC e EQT (igual à banca), voz nos pets, trilha ampliada
@@ -3733,8 +3820,7 @@ function startEngine(){
     { id:"sol", nome:"Sol", role:"Tua parceira de estudos", preco:0, cor:"#fff0c4",
       desc:"A Sol em pessoa, de blazer e gravata: ilumina o razonete, comemora cada acerto pulando e cobra com carinho quando você some. Começa contigo desde o primeiro lançamento.",
       perk:"Poder: +1 XP e +1 moeda em cada acerto — equilíbrio de quem ilumina tudo.",
-      inicio:["Oi, Iago! Sou a Sol, tua parceira de brilho! Bora fechar esse balanço juntinhos, bora bora?",
-              "Brilho ligado, sorriso aceso e calculadora na mão: pode mandar a primeira que eu tô animadíssima!"],
+      inicio:["Oi, Iago! Sou a Sol, tua parceira de brilho! Bora fechar esse balanço juntinhos, bora bora?"],
       acerto:["Isso aí, Iago! Você brilhou mais que eu agora, e olha que eu sou o Sol!",
               "Perfeitooo! Débito e crédito em harmonia, do jeitinho que eu adoro!",
               "Acertou! Haha, tá virando auditor de verdade, hein? Que orgulho!"],
@@ -4270,11 +4356,6 @@ function startEngine(){
         + '<circle cx="40" cy="60" r="1.7" fill="#e08a00"/><circle cx="45" cy="63.5" r="1.5" fill="#e08a00"/>'
         + '<circle cx="80" cy="60" r="1.7" fill="#e08a00"/><circle cx="75" cy="63.5" r="1.5" fill="#e08a00"/>'
         + eyes(48,72,49,6.2,"#5b3a00") + blush(37,83,61) + smile(60)
-        + '<g transform="rotate(-9 99 88)"><rect x="89" y="74" width="20" height="27" rx="5" fill="#0da678" '+S+'/>'
-        + '<rect x="92.5" y="77.5" width="13" height="7" rx="2" fill="#0b2b23"/>'
-        + '<text x="104" y="83.5" text-anchor="end" font-size="5.6" font-weight="900" fill="#53e9dc" font-family="monospace">800</text>'
-        + '<circle cx="95" cy="90" r="2.2" fill="#fff"/><circle cx="100.5" cy="90" r="2.2" fill="#ffd34d"/><circle cx="106" cy="90" r="2.2" fill="#ff8fb3"/>'
-        + '<circle cx="95" cy="96" r="2.2" fill="#7dd3fc"/><circle cx="100.5" cy="96" r="2.2" fill="#fff"/><circle cx="106" cy="96" r="2.2" fill="#ff6b57"/></g>'
         + arms("#ffb703","#ffe3c2") + feet("#e0523d") + '</g>';
     }
     return '<svg viewBox="0 0 120 120" aria-hidden="true"><defs>'+defs+'</defs>'+inner+'</svg>';
@@ -4885,10 +4966,14 @@ function startEngine(){
   var DIFFS = {
     facil:   { nome:"Fácil",   tempo:90, pontos:10, moedas:5,  pausaOk:1500, pausaErro:3000, maxNivel:2, minNivel:1,
                nota:"Fácil: 90s nos modos de relógio, perguntas tranquilas e 10 pontos + 5 moedas por acerto." },
-    normal:  { nome:"Normal",  tempo:60, pontos:15, moedas:8,  pausaOk:1100, pausaErro:2200, maxNivel:3, minNivel:1,
-               nota:"Normal: 60s, mistura de níveis e 15 pontos + 8 moedas por acerto." },
+    normal:  { nome:"Médio",   tempo:60, pontos:15, moedas:8,  pausaOk:1100, pausaErro:2200, maxNivel:3, minNivel:1,
+               nota:"Médio: 60s, mistura de níveis e 15 pontos + 8 moedas por acerto." },
     dificil: { nome:"Difícil", tempo:40, pontos:25, moedas:14, pausaOk:850,  pausaErro:1600, maxNivel:3, minNivel:2,
-               nota:"Difícil: 40s, só pergunta pesada, relógio até nos modos sem pressa — e 25 pontos + 14 moedas por acerto." }
+               nota:"Difícil: 40s, só pergunta pesada, relógio até nos modos sem pressa — e 25 pontos + 14 moedas por acerto." },
+    // HARD mora junto das dificuldades (Fácil → Médio → Difícil → HARD):
+    // tocar nele começa a partida do Modo HARD, com o banco complexo.
+    hard:    { nome:"HARD",    tempo:750, pontos:50, moedas:30, pausaOk:850,  pausaErro:1600, maxNivel:3, minNivel:3,
+               nota:"HARD: 15 perguntas complexas, 12min30, sem poderes e sem dica. Acerto paga 50 pontos + 30 moedas; erro cobra pesado." }
   };
 
   /* ==================== BANCO DE PERGUNTAS ==================== */
@@ -6461,9 +6546,42 @@ function startEngine(){
     }
     return segs.length ? segs : null;
   }
+  /* Resposta na hora do clique: cada fala gravada é um arquivo
+     separado, e baixar o arquivo só depois do toque fazia o pet
+     demorar pra responder (ainda mais com frase nova a cada clique,
+     sempre arquivo novo). Então as próximas falas são baixadas
+     ANTES, em segundo plano, e guardadas na memória do aparelho:
+     no clique o áudio já tá aqui e toca no mesmo instante. */
+  var vozCache = {};      // url original -> url de memória (blob)
+  var vozCacheOrdem = []; // pra não guardar áudio pra sempre
+  var vozBaixando = {};
+  function prefetchVozUrl(url){
+    if(!url || vozCache[url] || vozBaixando[url] || !window.fetch) return;
+    vozBaixando[url] = true;
+    fetch(url).then(function(r){
+      if(!r.ok) throw new Error("voz");
+      return r.blob();
+    }).then(function(blob){
+      vozCache[url] = URL.createObjectURL(blob);
+      vozCacheOrdem.push(url);
+      while(vozCacheOrdem.length > 90){
+        var velha = vozCacheOrdem.shift();
+        try{ URL.revokeObjectURL(vozCache[velha]); }catch(e){}
+        delete vozCache[velha];
+      }
+    }).catch(function(){}).then(function(){ delete vozBaixando[url]; });
+  }
+  function prefetchFala(texto, charId){
+    if(!(window.__FB_VOZES__ || {})[charId]) return;
+    var segs = segmentarFala(normFala(texto), charId) || [];
+    segs.forEach(function(seg){ if(seg.url) prefetchVozUrl(seg.url); });
+  }
   function tocarSegmentos(segs, charId, seq){
     var i = 0;
     var v = VOZES[charId] || VOZES.sol;
+    // Baixa os pedaços seguintes enquanto o primeiro toca: sem
+    // pausa de rede entre o som do pet e a frase dele.
+    segs.forEach(function(seg){ if(seg.url) prefetchVozUrl(seg.url); });
     function proximo(){
       if(seq !== falaSeq || i >= segs.length) return;
       var seg = segs[i++];
@@ -6491,7 +6609,7 @@ function startEngine(){
           falaAudio.playbackRate = v.tom;
           try{ falaAudio.preservesPitch = false; }catch(e){}
           try{ falaAudio.webkitPreservesPitch = false; }catch(e){}
-          falaAudio.src = seg.url;
+          falaAudio.src = vozCache[seg.url] || seg.url;
           var pr = falaAudio.play();
           if(pr && pr.catch) pr.catch(fallback);
         }catch(e){ fallback(); }
@@ -6542,8 +6660,11 @@ function startEngine(){
       if(window.speechSynthesis &&
          (window.speechSynthesis.speaking || window.speechSynthesis.pending)){
         window.speechSynthesis.cancel();
-        // iOS: cancel() e speak() no mesmo instante engole a fala nova.
-        setTimeout(comecar, 90);
+        // A espera de 90ms só existe pra voz do aparelho (iOS engole
+        // cancel()+speak() no mesmo instante). Fala gravada não passa
+        // pelo speechSynthesis: começa no clique, sem esperar nada.
+        if(segs[0] && segs[0].url) comecar();
+        else setTimeout(comecar, 90);
       }else comecar();
     }catch(e){ comecar(); }
   }
@@ -6704,13 +6825,16 @@ function startEngine(){
                       dificil:"só pergunta pesada e pegadinha de banca" };
     document.querySelectorAll(".diff").forEach(function(b){
       var key = b.dataset.diff, d = DIFFS[key];
+      // HARD é a quarta dificuldade, depois do Difícil: o cartão dele
+      // sempre descreve a partida brutal, seja qual for o modo escolhido.
+      var ehHard = key==="hard" || pendingMode==="hard";
       var desc;
-      if(pendingMode==="prova"){
+      if(ehHard){
+        desc = "15 perguntas complexas de 5 alternativas (CPC, auditoria, fiscal, custos e análise) em 12min30 — sem poderes, sem dica da Lumi e com cobrança pesada no erro. É o nível acima do Difícil: HARD é HARD.";
+      }else if(pendingMode==="prova"){
         desc = "50 questões em 4 horas, sem dica e sem gabarito até entregar — igual à banca, em qualquer dificuldade. Aprovado com 25+ acertos.";
       }else if(pendingMode==="provaeqt"){
         desc = "Igual ao EQT/CNAI da banca: 25 objetivas (2 pontos cada) + 2 dissertativas (25 pontos cada) em 4 horas, sem dica. Aprovado com 60% em cada parte: 15+ objetivas e 30+ pontos nas dissertativas.";
-      }else if(pendingMode==="hard"){
-        desc = "15 perguntas complexas de 5 alternativas (CPC, auditoria, fiscal, custos e análise) em 12min30 — sem poderes, sem dica da Lumi e com cobrança pesada no erro. A dificuldade aqui não muda nada: HARD é HARD.";
       }else if(pendingMode==="duelo"){
         var accOpp = key==="facil" ? "acerta de volta 45% das vezes" : key==="normal" ? "acerta de volta 65% das vezes" : "acerta de volta 85% das vezes e bate forte";
         desc = totalFor(pendingMode, key)+" perguntas mistas contra "+charById(pendingOpponent).nome+" · o rival "+accOpp+".";
@@ -6724,23 +6848,23 @@ function startEngine(){
           +(key==="dificil" ? " · com relógio de "+(120+razaoBonus)+"s." : " · sem relógio, no teu ritmo.");
       }
       b.querySelector(".diff-desc").textContent = desc;
-      b.querySelector(".diff-reward").textContent = pendingMode==="prova"
+      b.querySelector(".diff-reward").textContent = ehHard
+        ? "50 pontos + 30 moedas por acerto · +300 moedas se fechar 12+"
+        : pendingMode==="prova"
         ? "10 XP + 4 moedas por acerto · +200 moedas se aprovado"
         : pendingMode==="provaeqt"
         ? "10 XP + 4 moedas por objetiva · +250 moedas se aprovado"
-        : pendingMode==="hard"
-        ? "50 pontos + 30 moedas por acerto · +300 moedas se fechar 12+"
         : d.pontos+" pontos + "+d.moedas+" moedas por acerto";
-      b.querySelector(".diff-go").textContent = pendingMode==="hard" ? "Entrar no HARD →" : "Jogar no "+d.nome+" →";
-      b.querySelector(".diff-last").classList.toggle("hidden", key!==player.dificuldade);
+      b.querySelector(".diff-go").textContent = ehHard ? "Entrar no HARD →" : "Jogar no "+d.nome+" →";
+      b.querySelector(".diff-last").classList.toggle("hidden", key==="hard" || key!==player.dificuldade);
     });
     $("diffNote").textContent = pendingMode==="hard"
       ? "No HARD não tem Fácil que salve: qualquer botão começa a mesma partida brutal. Erro cobra 25 pts, 15 XP e 10 moedas — acerto paga 50 pontos e 30 moedas."
       : isProvaMode(pendingMode)
-      ? "Na prova a dificuldade não muda nada: é o formato da banca pra todo mundo. O relógio não para nem pra ler — o gabarito comentado só vem no fim."
+      ? "Na prova a dificuldade não muda nada: é o formato da banca pra todo mundo — e o HARD, no fim da fila, troca a prova pelas 15 perguntas complexas dele. O relógio não para nem pra ler."
       : razaoBonus
-      ? "Seu Razão soma +15s nos modos de relógio, em qualquer dificuldade."
-      : "Quanto maior a dificuldade, menos tempo, perguntas mais pesadas — e muito mais pontos e moedas por acerto.";
+      ? "Seu Razão soma +15s nos modos de relógio, em qualquer dificuldade. E o HARD tá ali no fim, depois do Difícil, pra quando quiser sofrer."
+      : "Fácil, Médio, Difícil... e o HARD no fim: quanto maior a dificuldade, menos tempo, perguntas mais pesadas — e muito mais pontos e moedas por acerto.";
   }
   function chooseMode(mode){
     if(mode==="revisao" && reviewCount()===0){
@@ -6775,11 +6899,15 @@ function startEngine(){
   }
   document.querySelectorAll(".diff").forEach(function(b){
     b.addEventListener("click", function(){
-      player.dificuldade = b.dataset.diff;
+      var diff = b.dataset.diff;
+      // HARD não vira a dificuldade salva do jogador (a última usada
+      // continua sendo Fácil/Médio/Difícil): ele só começa a partida
+      // do Modo HARD, com as 15 perguntas complexas.
+      if(diff !== "hard") player.dificuldade = diff;
       renderDifficulty();
       sndClick();
       if(pendingMode){
-        var mode = pendingMode;
+        var mode = diff==="hard" ? "hard" : pendingMode;
         pendingMode = null;
         startGame(mode, { oppId: pendingOpponent });
       }
@@ -6836,6 +6964,7 @@ function startEngine(){
           MOOD_CLASSES.forEach(function(c){ el.classList.remove(c); });
           el.classList.add("mood-"+m);
           el.innerHTML = charArt(pet, m);
+          popPet(el);
           sndMood(m, .38);
           toast(pet.nome+" tá "+REACTION_NAME[m]+"! Toca de novo pra outra reação.");
         }
@@ -7210,7 +7339,7 @@ function startEngine(){
     });
     return [ch.frase].concat(f.oi||[], ch.inicio||[], reacoes);
   }
-  function falaClique(ch, contexto){
+  function garantirFilaClique(ch, contexto){
     var key = ch.id+":"+(contexto||"menu");
     var fila = filasClique[key];
     if(!fila || !fila.restam.length){
@@ -7221,10 +7350,44 @@ function startEngine(){
       }
       fila = filasClique[key] = { restam: embaralhado, ultima: fila ? fila.ultima : "" };
     }
+    return fila;
+  }
+  /* Baixa antes as próximas falas do pet (som + frase), pra o clique
+     responder na hora em vez de esperar o arquivo chegar. */
+  function aquecerVozPet(ch, contexto, quantas){
+    if(!ch || !(window.__FB_VOZES__ || {})[ch.id]) return;
+    var fila = garantirFilaClique(ch, contexto||"menu");
+    fila.restam.slice(0, quantas||3).forEach(function(fala){
+      prefetchFala(ch.som+" "+fala, ch.id);
+    });
+  }
+  function falaClique(ch, contexto){
+    var fila = garantirFilaClique(ch, contexto);
     var fala = fila.restam.shift();
     fila.ultima = fala;
+    // Já deixa as próximas prontas pro clique seguinte.
+    setTimeout(function(){ aquecerVozPet(ch, contexto, 3); }, 60);
     return fala;
   }
+  /* Dedo encostou no pet: começa a baixar a fala dele já no
+     pointerdown, antes mesmo do clique fechar. */
+  document.addEventListener("pointerdown", function(e){
+    var alvo = e.target && e.target.closest
+      ? e.target.closest("[data-hear],#heroMascot,#menuCharBtn,#companionFace,#endMedal,#fittingStage,[data-shop-char]")
+      : null;
+    if(!alvo) return;
+    var id = alvo.dataset ? (alvo.dataset.hear || alvo.dataset.shopChar) : null;
+    aquecerVozPet(id ? charById(id) : currentChar(), "menu", 3);
+  }, {capture:true, passive:true});
+  /* Ao abrir, as falas do pet atual e a primeira de cada outro pet
+     já descem em segundo plano (sem travar a abertura do jogo). */
+  setTimeout(function(){
+    aquecerVozPet(currentChar(), "menu", 4);
+    CHARACTERS.forEach(function(ch, i){
+      if(ch.id !== player.personagem)
+        setTimeout(function(){ aquecerVozPet(ch, "menu", 1); }, 350*(i+1));
+    });
+  }, 900);
   /* Tocar no pet é pedir pra ouvir: se a voz (ou o som) estiver
      desligada, liga na hora em vez de deixar o pet mudo. */
   function garantirVozPet(){
@@ -7238,6 +7401,7 @@ function startEngine(){
     menuReactionIdx = (menuReactionIdx + 1) % REACTION_CYCLE.length;
     var m = REACTION_CYCLE[menuReactionIdx];
     setPetMood($("menuCharArt"), m);
+    popPet($("menuCharArt"));
     sndChar(ch.id); sndMood(m, .38); buzz(18);
     this.classList.remove("bounce"); void this.offsetWidth; this.classList.add("bounce");
     garantirVozPet();
@@ -7268,6 +7432,7 @@ function startEngine(){
     var fala = falaClique(ch, "menu");
     $("heroMascotSpeech").textContent = ch.som+" "+comNome(fala);
     setPetMood($("heroMascot"), Math.random()<.5 ? "happy" : "love");
+    popPet($("heroMascot"));
     sndChar(ch.id); buzz(16);
     animarFalando($("heroMascot"), fala);
     animarFalando($("heroMascotSpeech"), fala);
@@ -7277,6 +7442,7 @@ function startEngine(){
     if(!game) return;
     var ch = currentChar();
     garantirVozPet();
+    popPet($("companionFace"));
     sndChar(ch.id); buzz(12);
     say(ch.som+" "+falaClique(ch, game.locked ? "menu" : "pensando"),
         game.locked ? ch.humor : "pensando contigo",
@@ -7288,6 +7454,7 @@ function startEngine(){
     var fala = falaClique(ch, "fim");
     var endSpeech = $("endSpeech");
     if(endSpeech) endSpeech.innerHTML = "<strong>"+escHtml(ch.nome)+":</strong> "+escHtml(comNome(fala));
+    popPet($("endMedal"));
     sndChar(ch.id); buzz(16);
     animarFalando($("endMedal"), fala);
     animarFalando(endSpeech, fala);
@@ -8894,6 +9061,7 @@ function startEngine(){
         st.cycle = ((st.cycle||0) + 1) % REACTION_CYCLE.length;
         var m = REACTION_CYCLE[st.cycle];
         setPetMood(el, m);
+        popPet(el);
         sndChar(st.id); sndMood(m, .38); buzz(16);
         var ch = charById(st.id);
         toast(ch.nome+" tá "+REACTION_NAME[m]+" agora!");
@@ -8911,14 +9079,29 @@ function startEngine(){
       if(mood && mood!=="idle") el.classList.add("mood-"+mood);
     }
   }
+  /* Animações do pet no palco (provador): giro, dança e cambalhota.
+     Uma de cada vez, com o timer guardado — clicar de novo no meio
+     recomeça limpo em vez de empilhar animação bugada. */
+  var PET_ANIMS = ["pet-spin","pet-dance","pet-flip","pet-pop"];
+  function animarPet(el, classe, dur){
+    if(!el) return;
+    var art = el.querySelector ? el.querySelector(".char-art") : null;
+    if(!art) art = el.classList && el.classList.contains("char-art") ? el : null;
+    if(!art) return;
+    PET_ANIMS.forEach(function(c){ art.classList.remove(c); });
+    clearTimeout(art._animTimer);
+    void art.offsetWidth; // reinicia a animação mesmo repetindo a mesma
+    art.classList.add(classe);
+    art._animTimer = setTimeout(function(){ art.classList.remove(classe); }, dur||900);
+  }
   function spinPet(el){
     if(!el) return;
     setPetMood(el, "happy");
-    var art = el.querySelector(".char-art");
-    if(!art) return;
-    art.classList.remove("pet-spin"); void art.offsetWidth; art.classList.add("pet-spin");
-    setTimeout(function(){ art.classList.remove("pet-spin"); }, 800);
+    animarPet(el, "pet-spin", 920);
   }
+  /* Pulinho de resposta no toque: o pet reage no mesmo instante do
+     clique, enquanto a voz sai. */
+  function popPet(el){ animarPet(el, "pet-pop", 480); }
 
   /* ==================== SISTEMA DE ERROS + MODO REVISÃO ====================
      Cada erro fica guardado com tema e contagem. O cartão "Onde
@@ -9264,11 +9447,37 @@ function startEngine(){
     this.setAttribute("aria-pressed", String(shopOnlyAffordable));
     renderShop();
   });
+  var fittingTimers = [];
+  function fittingDepois(ms, fn){
+    fittingTimers.push(setTimeout(fn, ms));
+  }
+  function fittingLimpar(){
+    fittingTimers.forEach(function(t){ clearTimeout(t); });
+    fittingTimers = [];
+  }
   $("spinBtn").addEventListener("click", function(){
+    fittingLimpar();
     spinPet($("fittingStage"));
     sndChar(currentChar().id); sndMood("dizzy", .45); buzz(16);
-    setTimeout(function(){ setPetMood($("fittingStage"), "dizzy"); }, 780);
-    setTimeout(function(){ setPetMood($("fittingStage"), "happy"); }, 2100);
+    fittingDepois(940, function(){ setPetMood($("fittingStage"), "dizzy"); });
+    fittingDepois(2300, function(){ setPetMood($("fittingStage"), "happy"); });
+  });
+  var danceBtnEl = $("danceBtn");
+  if(danceBtnEl) danceBtnEl.addEventListener("click", function(){
+    fittingLimpar();
+    setPetMood($("fittingStage"), "love");
+    animarPet($("fittingStage"), "pet-dance", 1750);
+    sndChar(currentChar().id); sndMood("happy", .3); sndMood("proud", .95); buzz([16,40,16,40,24]);
+    fittingDepois(1900, function(){ setPetMood($("fittingStage"), "happy"); });
+  });
+  var flipBtnEl = $("flipBtn");
+  if(flipBtnEl) flipBtnEl.addEventListener("click", function(){
+    fittingLimpar();
+    setPetMood($("fittingStage"), "surprised");
+    animarPet($("fittingStage"), "pet-flip", 1020);
+    sndChar(currentChar().id); sndMood("surprised", .35); buzz(20);
+    fittingDepois(1050, function(){ setPetMood($("fittingStage"), "proud"); sndMood("proud"); });
+    fittingDepois(2400, function(){ setPetMood($("fittingStage"), "happy"); });
   });
   $("randomLookBtn").addEventListener("click", function(){
     var owned = OUTFITS.filter(function(o){ return player.ownedOutfits[o.id]; });
@@ -10557,7 +10766,7 @@ function startEngine(){
       + '<div class="online-seg-row"><span class="online-seg-label">Dificuldade</span>'
       + '<div class="online-seg" role="group" aria-label="Dificuldade da sala">'
       + '<button type="button" data-odiff="facil" aria-pressed="false">Fácil</button>'
-      + '<button type="button" data-odiff="normal" aria-pressed="true">Normal</button>'
+      + '<button type="button" data-odiff="normal" aria-pressed="true">Médio</button>'
       + '<button type="button" data-odiff="dificil" aria-pressed="false">Difícil</button>'
       + '</div></div>'
       + '<div class="online-seg-row"><span class="online-seg-label">Perguntas</span>'
@@ -10701,17 +10910,18 @@ function startEngine(){
 
 }
 
+
 startEngine();
 // Versão pública (GitHub Pages): textos do cartão de download no jeitinho daqui.
 (function(){
   var b=document.getElementById("downloadGameBtn");
-  if(b) b.textContent="Progresso salvo neste aparelho ✓";
+  if(b) b.textContent="Progresso salvo neste aparelho \u2713";
   var i=document.getElementById("downloadIntro");
   if(i) i.innerHTML="Esta é a <strong>versão pública</strong> do Fecha o Balanço!: teu progresso <strong>salva sozinho neste aparelho</strong> a cada jogada, sem precisar de conta. Pra não perder nada se trocar de celular, guarda de vez em quando o código de backup aqui embaixo.";
   var n=document.getElementById("downloadNote");
   if(n) n.innerHTML="Cada aparelho guarda o próprio progresso: se você jogar em outro celular ou limpar os dados do navegador, usa o <strong>código de backup</strong> pra levar teu save junto.";
   var m=document.getElementById("menuDownloadBtn");
-  if(m) m.innerHTML="Progresso salvo neste aparelho ✓";
+  if(m) m.innerHTML="Progresso salvo neste aparelho \u2713";
 })();
 
 </script>

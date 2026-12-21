@@ -21,13 +21,18 @@ Pra virar ícone igual a um app no celular: menu do navegador →
   Simulado CRC, Desafio EQT e Entrevista de Auditoria
 - **Modo Prova CRC** (50 questões, 4 horas) e **Modo Prova EQT**
   (25 objetivas + 2 dissertativas, igual à banca)
-- **Modo HARD** 🔥 — o mais difícil: 15 perguntas complexas de
-  5 alternativas (CPC, auditoria NBC TA, fiscal, custos e análise),
-  12min30 de relógio, sem poderes e sem dica. Acerto paga 50 pontos +
-  30 moedas; fechar 12+ leva bônus de +300 moedas
+- **Dificuldades na fila**: Fácil → Médio → Difícil → **HARD** 🔥, tudo
+  na mesma tela de escolha. O HARD é o nível acima do Difícil:
+  15 perguntas complexas de 5 alternativas (CPC, auditoria NBC TA,
+  fiscal, custos e análise), 12min30 de relógio, sem poderes e sem
+  dica. Acerto paga 50 pontos + 30 moedas; fechar 12+ leva bônus de
+  +300 moedas
 - **Pets contábeis** com voz e personalidade (um nervoso, um medroso,
-  um corajoso, um tímido...), loja de roupinhas, missões, conquistas,
-  ranking, desafio do dia, sequência diária e certificado da trilha
+  um corajoso, um tímido...): tocar num pet faz ele responder na hora,
+  com uma frase diferente a cada toque. Tem loja de roupinhas com
+  animações no provador (girar, dançar e cambalhota), missões,
+  conquistas, ranking, desafio do dia, sequência diária e certificado
+  da trilha
 - **Revisão dos Erros**: o que você erra fica guardado pra treinar depois,
   sem cobrança
 
