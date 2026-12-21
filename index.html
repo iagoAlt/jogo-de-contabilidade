@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#58cc02">
-<meta name="description" content="Fecha o Balanço! Jogo de contabilidade estilo Duolingo: trilha, pets que falam, simulados CRC e EQT, reforma tributária e o Modo HARD com perguntas complexas.">
+<meta name="description" content="Fecha o Balanço! Jogo de contabilidade estilo Duolingo: trilha com 36 lições, pets que falam, simulados CRC e EQT, reforma tributária e o Modo HARD com perguntas complexas.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fecha o Balanço!">
@@ -2218,6 +2218,178 @@
   .diff,.diff .diff-flame,.pet-spin,.pet-dance,.pet-flip,.pet-pop{animation:none !important}
 }
 
+/* ---------- Mundos 7, 8 e 9 da trilha ---------- */
+.unit-banner.unit-7{background:#0e7490}
+.unit-banner.unit-8{background:#6d28d9}
+.unit-banner.unit-9{background:#b45309}
+.phase-node.unit-7 .phase-ball{background:#22b8cf; box-shadow:0 7px 0 #0e7490 !important}
+.phase-node.unit-8 .phase-ball{background:#9775fa; box-shadow:0 7px 0 #6d28d9 !important}
+.phase-node.unit-9 .phase-ball{background:#f59f00; box-shadow:0 7px 0 #b45309 !important}
+.phase-node.done .phase-ball{background:var(--amber) !important; box-shadow:0 7px 0 #e0a800 !important}
+.phase-node.locked .phase-ball{background:var(--line) !important; box-shadow:0 7px 0 rgba(0,0,0,.14) !important}
+.phase-node.boss .phase-ball{background:var(--coral) !important; box-shadow:0 8px 0 #d33131 !important}
+
+/* ---------- Ajuda da Lumi na trilha ---------- */
+.powerup.help-btn{background:#fff3bf; border-color:#e0a800; flex-direction:column; gap:3px; padding:8px 6px; line-height:1.15; text-align:center}
+.powerup.help-btn .pu-count{background:#e0a800; color:#3d2c00}
+.powerup.help-btn:disabled{opacity:.5}
+@media (prefers-color-scheme: dark){
+  .powerup.help-btn{background:#4a3a08; border-color:#e0a800; color:#ffe8a3}
+  .powerup.help-btn .pu-count{background:#e0a800; color:#3d2c00}
+}
+
+/* ---------- Ranking global ---------- */
+.global-rank-card{margin-bottom:18px}
+.global-rank-list{display:grid; gap:8px; margin-top:12px}
+.global-rank-list .rank-row{margin:0}
+.global-rank-note{color:var(--muted); font-weight:700; margin:10px 0 0}
+.global-rank-actions{margin-top:12px; display:flex; gap:9px; flex-wrap:wrap}
+
+/* ---------- Reações novas: determinado e envergonhado ---------- */
+.mood-determined .reaction-pop{background:#e6fcf5; color:#087f5b}
+.mood-shy .reaction-pop{background:#ffe0ea; color:#d6336c}
+.mood-determined .char-art .bob{animation:charDetermined .9s ease-in-out infinite}
+@keyframes charDetermined{0%,100%{transform:translateY(1px) scale(1.02,.98)}50%{transform:translateY(-5px) scale(.99,1.03)}}
+.mood-determined .char-art .arm-l,.mood-determined .char-art .arm-r{animation-duration:.45s}
+.mood-shy .char-art .bob{animation:charShy 1.6s ease-in-out infinite}
+@keyframes charShy{0%,100%{transform:rotate(-4deg) translateY(2px) scale(.98)}50%{transform:rotate(4deg) translateY(0) scale(.99)}}
+.mood-shy .char-art .arm-l,.mood-shy .char-art .arm-r{animation-duration:1.6s}
+.mood-shy .char-art .eyes,.mood-determined .char-art .eyes{animation:none}
+
+/* ---------- Pets mais bonitinhos + roupas com brilho ---------- */
+.char-art>svg{filter:drop-shadow(0 7px 7px rgba(11,43,35,.16))}
+.outfit-layer{filter:drop-shadow(0 3px 3px rgba(11,43,35,.22))}
+.char-art .cute-heart{animation:cuteHeart 1.5s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
+.char-art .cute-heart.h2{animation-delay:.6s}
+@keyframes cuteHeart{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.18) translateY(-3px)}}
+.outfit-sparkle{animation:sparkleTwinkle 1.7s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
+.outfit-sparkle.s2{animation-delay:.8s}
+
+/* ---------- Animações novas do provador e da partida ---------- */
+.char-art.pet-jump,.char-art.pet-wiggle,.char-art.pet-celebrate{transform-origin:50% 82%; will-change:transform}
+.pet-jump{animation:petJump .95s cubic-bezier(.28,.72,.32,1) both !important}
+@keyframes petJump{
+  0%{transform:translateY(0) scale(1,1)}
+  18%{transform:translateY(5px) scale(1.08,.88)}
+  48%{transform:translateY(-34px) rotate(-4deg) scale(.96,1.06)}
+  72%{transform:translateY(-12px) rotate(3deg) scale(.99,1.02)}
+  88%{transform:translateY(3px) scale(1.06,.92)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+.pet-wiggle{animation:petWiggle 1.15s ease-in-out both !important}
+@keyframes petWiggle{
+  0%,100%{transform:rotate(0deg) translateX(0)}
+  12%{transform:rotate(-7deg) translateX(-5px)}
+  28%{transform:rotate(7deg) translateX(5px)}
+  44%{transform:rotate(-8deg) translateX(-6px) translateY(-3px)}
+  60%{transform:rotate(8deg) translateX(6px) translateY(-3px)}
+  76%{transform:rotate(-5deg) translateX(-4px)}
+  90%{transform:rotate(3deg) translateX(2px)}
+}
+.pet-celebrate{animation:petCelebrate 1.6s ease-in-out both !important}
+@keyframes petCelebrate{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1,1)}
+  14%{transform:translateY(-20px) rotate(-9deg) scale(.97,1.05)}
+  28%{transform:translateY(2px) rotate(4deg) scale(1.06,.93)}
+  42%{transform:translateY(-24px) rotate(9deg) scale(.97,1.05)}
+  56%{transform:translateY(2px) rotate(-4deg) scale(1.06,.93)}
+  70%{transform:translateY(-18px) rotate(-6deg) scale(.98,1.04)}
+  84%{transform:translateY(1px) rotate(2deg) scale(1.03,.96)}
+}
+
+/* ---------- Dança da sequência: tela cheia, articulada ---------- */
+.streak-dance{
+  position:fixed; inset:0; z-index:55; display:grid; place-items:center;
+  padding:20px; text-align:center; cursor:pointer; overflow:hidden;
+  background:radial-gradient(circle at 50% 38%, rgba(255,211,77,.34), rgba(11,43,35,.55) 72%);
+  animation:danceIn .35s cubic-bezier(.2,1.4,.4,1) both;
+}
+.streak-dance.gone{animation:danceOut .3s ease-in both}
+@keyframes danceIn{from{opacity:0}to{opacity:1}}
+@keyframes danceOut{to{opacity:0; transform:scale(1.04)}}
+.dance-card{
+  position:relative; width:min(420px,100%); padding:26px 20px 20px;
+  background:var(--bg); border:3px solid var(--line); border-radius:28px;
+  box-shadow:0 18px 44px rgba(11,43,35,.35);
+  animation:danceCardIn .45s cubic-bezier(.2,1.5,.4,1) both;
+}
+@keyframes danceCardIn{from{transform:translateY(38px) scale(.9) rotate(-2deg)}to{transform:none}}
+.dance-kicker{margin:0; font-weight:900; letter-spacing:.6px; text-transform:uppercase; color:var(--muted); font-size:13px}
+.dance-title{
+  margin:4px 0 2px; font-family:"Nunito",sans-serif; font-weight:900;
+  font-size:clamp(38px,11vw,54px); line-height:1.05; color:var(--green,#0da678);
+}
+.dance-title span{display:inline-block; animation:danceLetter .55s ease-in-out calc(var(--i)*.07s) infinite alternate}
+@keyframes danceLetter{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-9px) rotate(3deg)}}
+.dance-stage{
+  width:min(270px,68vw); aspect-ratio:1; margin:6px auto 2px; position:relative;
+  border-radius:50%; display:grid; place-items:center; perspective:720px;
+  background:radial-gradient(circle, var(--char-bg,#e6fcf5) 0 58%, transparent 59%);
+}
+.dance-stage .char-art{width:88%; height:88%}
+.dance-sub{margin:8px 0 0; font-weight:800; font-size:16px}
+.dance-hint{margin:6px 0 0; color:var(--muted); font-weight:700; font-size:13px}
+.dance-note{
+  position:absolute; bottom:-30px; font-size:30px; color:#ffd34d; opacity:0;
+  left:calc(6% + var(--i)*9.5%); pointer-events:none;
+  animation:danceNote 2.6s ease-in calc(var(--i)*.24s) infinite;
+}
+@keyframes danceNote{
+  0%{transform:translateY(0) rotate(-10deg); opacity:0}
+  18%{opacity:.95}
+  100%{transform:translateY(-105vh) rotate(16deg); opacity:0}
+}
+/* Coreografia: corpo inteiro no groove... */
+.pet-fortnite{animation:fortniteBody 3.6s ease-in-out both !important; transform-origin:50% 84%}
+@keyframes fortniteBody{
+  0%{transform:translate(0,0) rotate(0deg) scale(1,1)}
+  6%{transform:translate(-15px,3px) rotate(-6deg) scale(1.05,.93)}
+  13%{transform:translate(15px,-13px) rotate(6deg) scale(.97,1.05)}
+  20%{transform:translate(-15px,3px) rotate(-6deg) scale(1.05,.93)}
+  27%{transform:translate(15px,-13px) rotate(6deg) scale(.97,1.05)}
+  34%{transform:translate(-16px,3px) rotate(-7deg) scale(1.06,.92)}
+  41%{transform:translate(16px,-17px) rotate(7deg) scale(.96,1.06)}
+  48%{transform:translate(-16px,3px) rotate(-7deg) scale(1.06,.92)}
+  55%{transform:translate(16px,-17px) rotate(7deg) scale(.96,1.06)}
+  62%{transform:translate(0,4px) rotate(0deg) scale(1.08,.9)}
+  72%{transform:translate(0,-30px) rotateY(180deg) rotate(-4deg) scale(.97,1.05)}
+  80%{transform:translate(0,-8px) rotateY(360deg) rotate(3deg) scale(1,1.02)}
+  88%{transform:translate(-9px,-16px) rotate(-5deg) scale(.98,1.04)}
+  94%{transform:translate(0,3px) rotate(0deg) scale(1.06,.93)}
+  100%{transform:translate(0,0) rotate(0deg) scale(1,1)}
+}
+/* ...braços no floss, um pra cada lado no ritmo... */
+.pet-fortnite .arm-l{animation:flossL .45s ease-in-out 8 alternate !important; transform-box:fill-box; transform-origin:88% 12%}
+.pet-fortnite .arm-r{animation:flossR .45s ease-in-out 8 alternate !important; transform-box:fill-box; transform-origin:12% 12%}
+@keyframes flossL{from{transform:rotate(58deg)}to{transform:rotate(-64deg)}}
+@keyframes flossR{from{transform:rotate(-58deg)}to{transform:rotate(64deg)}}
+/* ...perninhas marcando o passo, alternadas... */
+.pet-fortnite .foot-l{animation:stepL .45s ease-in-out 8 alternate; transform-box:fill-box; transform-origin:50% 18%}
+.pet-fortnite .foot-r{animation:stepR .45s ease-in-out 8 alternate; transform-box:fill-box; transform-origin:50% 18%}
+@keyframes stepL{from{transform:translateY(-7px) rotate(-13deg)}to{transform:translateY(1px) rotate(5deg)}}
+@keyframes stepR{from{transform:translateY(1px) rotate(-5deg)}to{transform:translateY(-7px) rotate(13deg)}}
+/* ...cabecinha/corpo interno balançando, olhinhos felizes... */
+.pet-fortnite .bob{animation:danceHead .45s ease-in-out 8 alternate !important; transform-box:fill-box; transform-origin:50% 92%}
+@keyframes danceHead{from{transform:rotate(-5deg) translateY(2px)}to{transform:rotate(5deg) translateY(-4px)}}
+.pet-fortnite .eyes{animation:danceEyes .45s ease-in-out 8 alternate !important; transform-box:fill-box; transform-origin:center}
+@keyframes danceEyes{from{transform:scale(1)}to{transform:scale(1.12)}}
+.pet-fortnite .tail{animation-duration:.4s !important}
+.pet-fortnite .rays{animation-duration:3.2s !important}
+.pet-fortnite .outfit-layer{animation:outfitSway .45s ease-in-out 8 alternate; transform-origin:50% 20%}
+@keyframes outfitSway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+.streak-dance.reduced .dance-title span,
+.streak-dance.reduced .dance-note{animation:none !important}
+.streak-dance.reduced .dance-note{display:none}
+
+@media (prefers-reduced-motion: reduce){
+  .pet-jump,.pet-wiggle,.pet-celebrate,.pet-fortnite,
+  .pet-fortnite .arm-l,.pet-fortnite .arm-r,.pet-fortnite .foot-l,.pet-fortnite .foot-r,
+  .pet-fortnite .bob,.pet-fortnite .eyes,.pet-fortnite .outfit-layer,
+  .mood-determined .char-art .bob,.mood-shy .char-art .bob,
+  .char-art .cute-heart,.outfit-sparkle,.dance-title span,.dance-note,
+  .streak-dance,.dance-card{animation:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -2433,18 +2605,19 @@
    <div class="panel" id="panel-trilha">
     <div class="panel-head">
       <h2>Trilha de contabilidade</h2>
-      <p>Segue as lições na ordem: fecha cada uma com pelo menos metade dos acertos pra liberar a próxima. No fim de cada unidade tem um <strong>chefão</strong> — duelo contra um personagem.</p>
+      <p>Segue as lições na ordem: pra abrir a próxima, junta <strong>80% das estrelas</strong> de todas as lições anteriores. Faltou estrela? Repete as antigas pra melhorar. No fim de cada unidade tem um <strong>chefão</strong> — duelo contra um personagem.</p>
     </div>
     <div class="legend-row" aria-label="Como ler a trilha">
       <span class="chip">COMEÇAR = tua próxima lição</span>
       <span class="chip">★ até 3 estrelas por lição</span>
-      <span class="chip">Cadeado = libera fechando a anterior</span>
+      <span class="chip">Cadeado = faltam estrelas (80% das anteriores)</span>
+      <span class="chip">Ajuda da Lumi: 3 moedas, dobra a cada uso</span>
       <span class="chip">Chefão = duelo no fim da unidade</span>
     </div>
       <!-- Trilha de fases estilo Duolingo -->
     <section class="phase-card" id="phaseCard" aria-label="Mapa de fases">
       <h3>Trilha de contabilidade</h3>
-      <p class="phase-sub" id="phaseSummary">Segue a trilha, fecha cada fase com pelo menos metade dos acertos pra desbloquear a próxima e junta até <strong>3 estrelas</strong> por fase. Chefão no fim de cada mundo: duelo contra personagem!</p>
+      <p class="phase-sub" id="phaseSummary">Junta <strong>80% das estrelas</strong> das lições anteriores pra abrir a próxima — até <strong>3 estrelas</strong> por fase. Chefão no fim de cada mundo: duelo contra personagem!</p>
       <div id="phaseMap"></div>
     </section>
 
@@ -3041,6 +3214,9 @@
           <button id="spinBtn">Pular e girar</button>
           <button id="danceBtn">Dançar</button>
           <button id="flipBtn">Cambalhota</button>
+          <button id="jumpBtn">Pular alto</button>
+          <button id="wiggleBtn">Rebolar</button>
+          <button id="celebrateBtn">Comemorar</button>
           <button id="randomLookBtn">Look surpresa</button>
           <button id="undressBtn">Tirar tudo</button>
         </div>
@@ -3140,6 +3316,7 @@ window.__FB_VOZES__ = {
     "brilha!": "vozes/sol-b12e2d8ba7.m4a",
     "haha, eu ilumino teu razonete e pulo a cada acerto! errou? sem drama: eu explico e a gente segue brilhando!": "vozes/sol-458269b8b4.m4a",
     "oi, {nome}! sou a sol, tua parceira de brilho! bora fechar esse balanço juntinhos, bora bora?": "vozes/sol-6c0e10a56b.m4a",
+    "brilho ligado, sorriso aceso e calculadora na mão: pode mandar a primeira que eu tô animadíssima!": "vozes/sol-ca19f040ec.m4a",
     "isso aí, {nome}! você brilhou mais que eu agora, e olha que eu sou o sol!": "vozes/sol-bced12f5ba.m4a",
     "perfeitooo! débito e crédito em harmonia, do jeitinho que eu adoro!": "vozes/sol-c1177f7191.m4a",
     "acertou! haha, tá virando auditor de verdade, hein? que orgulho!": "vozes/sol-929d80aac6.m4a",
@@ -3197,6 +3374,8 @@ window.__FB_VOZES__ = {
     "você venceu o duelo online, {nome}!": "vozes/sol-f3e96a6b76.m4a",
     "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/sol-959eed010d.m4a",
     "não foi dessa vez no online, {nome}.": "vozes/sol-29f6c708e7.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/sol-d249e2fd96.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/sol-4a263535e2.m4a",
   },
   boleto: {
     "vence hoje!": "vozes/boleto-2bb75c6a1a.m4a",
@@ -3260,6 +3439,8 @@ window.__FB_VOZES__ = {
     "você venceu o duelo online, {nome}!": "vozes/boleto-887b82c26b.m4a",
     "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/boleto-e3f17823d6.m4a",
     "não foi dessa vez no online, {nome}.": "vozes/boleto-c90d0b254f.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/boleto-fba6f5f61d.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/boleto-6de681feeb.m4a",
   },
   calcu: {
     "bip bip!": "vozes/calcu-600d556c4d.m4a",
@@ -3323,6 +3504,8 @@ window.__FB_VOZES__ = {
     "você venceu o duelo online, {nome}!": "vozes/calcu-f384a38456.m4a",
     "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/calcu-2dc375c4db.m4a",
     "não foi dessa vez no online, {nome}.": "vozes/calcu-c2ce0955b2.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/calcu-c231ba78d6.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/calcu-1e402c5f48.m4a",
   },
   cofre: {
     "oinc oinc!": "vozes/cofre-c450612dd6.m4a",
@@ -3386,6 +3569,8 @@ window.__FB_VOZES__ = {
     "você venceu o duelo online, {nome}!": "vozes/cofre-1be48f16b4.m4a",
     "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/cofre-212d0f670a.m4a",
     "não foi dessa vez no online, {nome}.": "vozes/cofre-044e091b3d.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/cofre-05dedbae6c.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/cofre-e9140c0f1d.m4a",
   },
   promissoria: {
     "prometo e cumpro!": "vozes/promissoria-ad922d9850.m4a",
@@ -3449,6 +3634,8 @@ window.__FB_VOZES__ = {
     "você venceu o duelo online, {nome}!": "vozes/promissoria-e6f86d701e.m4a",
     "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/promissoria-b90e74903d.m4a",
     "não foi dessa vez no online, {nome}.": "vozes/promissoria-7ca11becde.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/promissoria-75d81bf0d4.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/promissoria-40c690c9f2.m4a",
   },
   razao: {
     "registrado!": "vozes/razao-fa274cfad3.m4a",
@@ -3511,6 +3698,8 @@ window.__FB_VOZES__ = {
     "você venceu o duelo online, {nome}!": "vozes/razao-bb386b01b6.m4a",
     "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/razao-2a0e5c17d9.m4a",
     "não foi dessa vez no online, {nome}.": "vozes/razao-3a176c31dd.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/razao-ed230e2e46.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/razao-5ccac5b1a5.m4a",
   },
   leao: {
     "roar!": "vozes/leao-580b807e0b.m4a",
@@ -3573,6 +3762,8 @@ window.__FB_VOZES__ = {
     "você venceu o duelo online, {nome}!": "vozes/leao-f86d021760.m4a",
     "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/leao-6f64bd5482.m4a",
     "não foi dessa vez no online, {nome}.": "vozes/leao-e7a245a99d.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/leao-49032a5148.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/leao-bbfd5e748a.m4a",
   },
   duplicata: {
     "assina aqui!": "vozes/duplicata-ad10ec5339.m4a",
@@ -3636,6 +3827,8 @@ window.__FB_VOZES__ = {
     "você venceu o duelo online, {nome}!": "vozes/duplicata-895f6b73b4.m4a",
     "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/duplicata-2a36eef992.m4a",
     "não foi dessa vez no online, {nome}.": "vozes/duplicata-c71cfd370c.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/duplicata-c5346f3361.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/duplicata-f34bdd0722.m4a",
   },
   planilha: {
     "=soma(acertos)!": "vozes/planilha-b16ebe8bdd.m4a",
@@ -3699,6 +3892,8 @@ window.__FB_VOZES__ = {
     "você venceu o duelo online, {nome}!": "vozes/planilha-6a4ae36953.m4a",
     "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/planilha-17acf907bd.m4a",
     "não foi dessa vez no online, {nome}.": "vozes/planilha-08f7305385.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/planilha-c47604fd8f.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/planilha-a26413d9e6.m4a",
   },
   nota: {
     "autorizada!": "vozes/nota-12538a7d7a.m4a",
@@ -3762,6 +3957,203 @@ window.__FB_VOZES__ = {
     "você venceu o duelo online, {nome}!": "vozes/nota-0a68b1b5c2.m4a",
     "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/nota-ce03b1bca9.m4a",
     "não foi dessa vez no online, {nome}.": "vozes/nota-864a760563.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/nota-1838f9a6b5.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/nota-d02e7c5745.m4a",
+  },
+  pix: {
+    "pix caiu!": "vozes/pix-a1bc0d2b3e.m4a",
+    "pix caiu, {nome}! eu sou o pagamento instantâneo em pessoa: acerto teu cai na conta em segundos, sem fila e sem espera!": "vozes/pix-4b3ef33bfe.m4a",
+    "chave pix conferida, {nome}! manda a primeira que eu respondo na velocidade da luz!": "vozes/pix-9ef11c48bb.m4a",
+    "saldo na tela, dedo no botão: bora fechar esse balanço em tempo real?": "vozes/pix-b92b7334a7.m4a",
+    "caiu! acerto instantâneo, sem taxa e sem espera! próxima, próxima!": "vozes/pix-e58b48aa8e.m4a",
+    "pix confirmado! esse lançamento chegou em segundos, do jeitinho que eu gosto!": "vozes/pix-4fb41e54b4.m4a",
+    "isso! nem deu tempo de piscar e o acerto já caiu na conta!": "vozes/pix-ca53fa1def.m4a",
+    "ops, transferência recusada... lê a explicação e manda de novo, rápido!": "vozes/pix-62830eee8d.m4a",
+    "esse pix voltou, {nome}. confere a chave - digo, a conta - e tenta outra vez!": "vozes/pix-2106166a4d.m4a",
+    "sequência em tempo real! um acerto atrás do outro, sem fila nenhuma!": "vozes/pix-5a2c9585fe.m4a",
+    "ei, sumiu! pix parado não rende: volta e joga, que a cobrança já caiu!": "vozes/pix-f76bfd5c23.m4a",
+    "transferência de cobrança enviada, {nome}: xp e moedas a menos. volta logo!": "vozes/pix-e276a2c1be.m4a",
+    "pix caiu, {nome}! cheguei em segundos, como sempre. bora jogar?": "vozes/pix-7c8e738ea4.m4a",
+    "chave conferida, saldo pronto: hoje o acerto é instantâneo!": "vozes/pix-48a5ab560b.m4a",
+    "sem fila, sem espera, sem desculpa: manda a primeira questão!": "vozes/pix-af0249e632.m4a",
+    "pensa rápido, mas pensa certo: natureza da conta primeiro, velocidade depois!": "vozes/pix-e0fb7df4b8.m4a",
+    "em segundos eu confiro: esse fato aumenta ou diminui a conta, {nome}?": "vozes/pix-29a7577da9.m4a",
+    "relê o comando rapidinho - pix bom é pix sem erro de chave!": "vozes/pix-2362eb661a.m4a",
+    "caiu na conta! acerto instantâneo, {nome}!": "vozes/pix-c30d2137c9.m4a",
+    "confirmado em segundos! é assim que se lança!": "vozes/pix-9e0e47a8ae.m4a",
+    "recusado dessa vez... confere e reenvia, vai!": "vozes/pix-217a969bac.m4a",
+    "esse voltou pra conta de origem. lê a explicação e manda de novo!": "vozes/pix-be1af2fea6.m4a",
+    "sequência instantânea! tá caindo acerto sem parar!": "vozes/pix-e0c43630cd.m4a",
+    "partida liquidada em tempo real, {nome}! vitória instantânea!": "vozes/pix-403b5a6aa4.m4a",
+    "fechamos! nem o banco central esperava tanta velocidade!": "vozes/pix-ecb7e7da04.m4a",
+    "quase caiu tudo, {nome}! mais um empurrão e liquida de vez!": "vozes/pix-c0f56de1d6.m4a",
+    "hoje a transferência não fechou... amanhã a gente reenvia, combinado?": "vozes/pix-6461fd9b6c.m4a",
+    "saldo em aberto, mas pix não desiste: revisa e volta!": "vozes/pix-f7cc70dabd.m4a",
+    "quer me vencer, {nome}? eu respondo em segundos. segura essa velocidade!": "vozes/pix-fc72e8d820.m4a",
+    "minha chave é acerto e meu limite é infinito. pode vir!": "vozes/pix-cf81a9b262.m4a",
+    "ai! esse acerto caiu rápido demais pra mim!": "vozes/pix-bbed9df9af.m4a",
+    "opa! transferência recebida... e doeu, viu?": "vozes/pix-d8df0e4513.m4a",
+    "você liquidou comigo dessa vez, {nome}. mas pix sempre volta em segundos!": "vozes/pix-d7d625a985.m4a",
+    "vitória instantânea! caiu na minha conta e não sai mais!": "vozes/pix-a68e04d46e.m4a",
+    "acertou em cheio no meu coração, {nome}!": "vozes/pix-fe977e05b1.m4a",
+    "hmm, {nome}... será que hoje cai débito ou crédito?": "vozes/pix-d7e54bb0d4.m4a",
+    "uau! você me pegou de surpresa, {nome}!": "vozes/pix-bbc4ddb725.m4a",
+    "olha esse porte de quem fecha balanço, {nome}.": "vozes/pix-90d67ad5f9.m4a",
+    "adoro jogar contigo, {nome}. de verdade.": "vozes/pix-9452f56885.m4a",
+    "vence hoje, {nome}! brincadeira... ou não. bora jogar?": "vozes/pix-70e2e47cbb.m4a",
+    "tô tristinho sem partida, {nome}. joga uma comigo?": "vozes/pix-837bb8bbd7.m4a",
+    "bocejo... me acorda com uma lição, {nome}?": "vozes/pix-d40195b98c.m4a",
+    "girei demais no provador, {nome}. tô tonto!": "vozes/pix-7e46450b52.m4a",
+    "pensando aqui, {nome}: ativo aumenta com...?": "vozes/pix-e0d46b2f10.m4a",
+    "dica da cláusula escondida, por minha conta: presta atenção nessa.": "vozes/pix-4ca0c4e776.m4a",
+    "eliminei uma opção errada pra você. sobrou o caminho certo... e as pegadinhas.": "vozes/pix-4e5d22f508.m4a",
+    "+15 segundos no relógio. respira e pensa.": "vozes/pix-f8f7bbae4d.m4a",
+    "pulou! sem estresse - a próxima pode ser a tua.": "vozes/pix-d234d2f6fb.m4a",
+    "moedas em dobro ativadas: acertou essa, o prêmio dobra!": "vozes/pix-ba38a4fa7d.m4a",
+    "escudo ativado: se errar, tua sequência sobrevive.": "vozes/pix-11fc2e061b.m4a",
+    "ufa! o escudo segurou tua sequência. lê a explicação e segue.": "vozes/pix-0723597ff5.m4a",
+    "modo revisão: só o que escapou antes, sem relógio e sem cobrança. acertou, sai da lista!": "vozes/pix-5469146ba3.m4a",
+    "cobrança lançada!": "vozes/pix-22ce16bf08.m4a",
+    "pronto, {nome}! agora eu falo de verdade, do meu jeitinho. cada pet tem a própria personalidade: toca na gente que sai uma frase nova a cada toque!": "vozes/pix-328497df24.m4a",
+    "última questão, {nome}! fecha com chave de ouro:": "vozes/pix-fb494377ca.m4a",
+    "metade da partida, {nome}!": "vozes/pix-edc0dd0a06.m4a",
+    "certificado emitido, {nome}! você fechou a trilha inteira. que orgulho!": "vozes/pix-4a366c4897.m4a",
+    "começou o duelo online, {nome}!": "vozes/pix-f15642c684.m4a",
+    "você venceu o duelo online, {nome}!": "vozes/pix-71f4b770c7.m4a",
+    "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/pix-0befc04307.m4a",
+    "não foi dessa vez no online, {nome}.": "vozes/pix-877ab3e592.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/pix-f0924e61e0.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/pix-de90a27981.m4a",
+  },
+  balancete: {
+    "bateu!": "vozes/balancete-401cbbac05.m4a",
+    "coluna do débito, coluna do crédito, tudo conferido, {nome}. comigo, o balancete sempre bate - e a cobrança de erro cai pela metade.": "vozes/balancete-83c50be044.m4a",
+    "balancete aberto, {nome}. vamos conta por conta, com calma e precisão?": "vozes/balancete-4c96823ab3.m4a",
+    "totais conferidos e batendo. pode mandar a primeira, no teu ritmo.": "vozes/balancete-ff4e5e492c.m4a",
+    "débito igual a crédito. acerto registrado e conferido, {nome}.": "vozes/balancete-7b6d8bf4c7.m4a",
+    "perfeito: a coluna fechou sem diferença de um centavo.": "vozes/balancete-9e8adec664.m4a",
+    "isso. lançamento limpo, como um balancete bem feito.": "vozes/balancete-ae06388c0e.m4a",
+    "diferença encontrada, {nome}. lê a explicação e a gente ajusta a coluna.": "vozes/balancete-8aab268a12.m4a",
+    "não bateu dessa vez. sem pressa: confere onde a conta divergiu.": "vozes/balancete-c148150d43.m4a",
+    "sequência conferida linha a linha: tudo batendo, {nome}!": "vozes/balancete-d939915a0a.m4a",
+    "coluna em aberto, {nome}: sumiu do jogo e a cobrança entrou no balancete.": "vozes/balancete-42258550a1.m4a",
+    "diferença por inatividade registrada. volta e fecha essa conta comigo.": "vozes/balancete-8b0c28fa97.m4a",
+    "oi, {nome}. balancete do dia aberto e conferido. bora jogar com calma?": "vozes/balancete-d49bc89ab7.m4a",
+    "totais batendo por aqui. e aí, pronto pra fechar o teu também?": "vozes/balancete-2015076cf6.m4a",
+    "conta por conta, sem pressa e sem erro: é assim que eu gosto, {nome}.": "vozes/balancete-391626e285.m4a",
+    "respira e separa: primeiro a natureza da conta, depois o lado do lançamento.": "vozes/balancete-a76e8b7176.m4a",
+    "confere o fato com calma, {nome}. balancete bom não se faz na pressa.": "vozes/balancete-d532558915.m4a",
+    "uma coluna de cada vez: o que aumenta, o que diminui?": "vozes/balancete-c1188d62b9.m4a",
+    "bateu! débito e crédito em harmonia, {nome}.": "vozes/balancete-bda3ea1e3f.m4a",
+    "conferido e aprovado. que lançamento bonito.": "vozes/balancete-73a86ca7e9.m4a",
+    "diferença de um lançamento, {nome}. lê a explicação que a gente corrige.": "vozes/balancete-83d3f8a78f.m4a",
+    "não fechou dessa vez, mas diferença achada é meio caminho andado.": "vozes/balancete-f83b0a2ab0.m4a",
+    "sequência sem diferença nenhuma. meu balancete tá orgulhoso, {nome}!": "vozes/balancete-1012eff047.m4a",
+    "balancete fechado e partida vencida, {nome}. tudo conferido!": "vozes/balancete-2f3ee4209b.m4a",
+    "vitória com totais batendo: é a minha favorita.": "vozes/balancete-de354e373b.m4a",
+    "quase fechou, {nome}. falta ajustar uma coisinha só.": "vozes/balancete-5a728a1798.m4a",
+    "hoje ficou diferença em aberto... amanhã a gente concilia, combinado?": "vozes/balancete-b0db601d18.m4a",
+    "não bateu, {nome}. revisa os erros que eu guardo as colunas pra você.": "vozes/balancete-ebbbba8f9d.m4a",
+    "quer me vencer, {nome}? meu balancete não tem diferença. boa sorte.": "vozes/balancete-9d2bf426ec.m4a",
+    "pode vir: minhas colunas estão conferidas e prontas.": "vozes/balancete-760fba4083.m4a",
+    "opa, diferença detectada nas minhas colunas... bem jogado, {nome}.": "vozes/balancete-9f31c9e95c.m4a",
+    "esse acerto desbalanceou meu balancete. impressionante.": "vozes/balancete-c9167ded1f.m4a",
+    "você achou minha diferença, {nome}. aceito - e já abro o próximo balancete.": "vozes/balancete-a6e5439f18.m4a",
+    "totais batendo e vitória registrada. balancete perfeito, {nome}!": "vozes/balancete-4cec6a7192.m4a",
+    "acertou em cheio no meu coração, {nome}!": "vozes/balancete-0dfb5b1210.m4a",
+    "hmm, {nome}... será que hoje cai débito ou crédito?": "vozes/balancete-d88baf7bd3.m4a",
+    "uau! você me pegou de surpresa, {nome}!": "vozes/balancete-05766987ce.m4a",
+    "olha esse porte de quem fecha balanço, {nome}.": "vozes/balancete-3deec7f067.m4a",
+    "adoro jogar contigo, {nome}. de verdade.": "vozes/balancete-7e1164fded.m4a",
+    "vence hoje, {nome}! brincadeira... ou não. bora jogar?": "vozes/balancete-f6e44af3e2.m4a",
+    "tô tristinho sem partida, {nome}. joga uma comigo?": "vozes/balancete-b09b930d00.m4a",
+    "bocejo... me acorda com uma lição, {nome}?": "vozes/balancete-2e6eb4f935.m4a",
+    "girei demais no provador, {nome}. tô tonto!": "vozes/balancete-7564c206cc.m4a",
+    "pensando aqui, {nome}: ativo aumenta com...?": "vozes/balancete-9840c8ec16.m4a",
+    "dica da cláusula escondida, por minha conta: presta atenção nessa.": "vozes/balancete-f36ff7db47.m4a",
+    "eliminei uma opção errada pra você. sobrou o caminho certo... e as pegadinhas.": "vozes/balancete-18990c1d89.m4a",
+    "+15 segundos no relógio. respira e pensa.": "vozes/balancete-2969db4e33.m4a",
+    "pulou! sem estresse - a próxima pode ser a tua.": "vozes/balancete-2999f0075b.m4a",
+    "moedas em dobro ativadas: acertou essa, o prêmio dobra!": "vozes/balancete-5a9b0d1cc2.m4a",
+    "escudo ativado: se errar, tua sequência sobrevive.": "vozes/balancete-4d0bbd2ffc.m4a",
+    "ufa! o escudo segurou tua sequência. lê a explicação e segue.": "vozes/balancete-0f8f51173f.m4a",
+    "modo revisão: só o que escapou antes, sem relógio e sem cobrança. acertou, sai da lista!": "vozes/balancete-1a962d382b.m4a",
+    "cobrança lançada!": "vozes/balancete-ef1f9edf7d.m4a",
+    "pronto, {nome}! agora eu falo de verdade, do meu jeitinho. cada pet tem a própria personalidade: toca na gente que sai uma frase nova a cada toque!": "vozes/balancete-f3c197398c.m4a",
+    "última questão, {nome}! fecha com chave de ouro:": "vozes/balancete-cb3e0e8d4b.m4a",
+    "metade da partida, {nome}!": "vozes/balancete-23dbd21b51.m4a",
+    "certificado emitido, {nome}! você fechou a trilha inteira. que orgulho!": "vozes/balancete-be92243755.m4a",
+    "começou o duelo online, {nome}!": "vozes/balancete-657affc325.m4a",
+    "você venceu o duelo online, {nome}!": "vozes/balancete-54ee8411a0.m4a",
+    "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/balancete-1d5e1d162c.m4a",
+    "não foi dessa vez no online, {nome}.": "vozes/balancete-06afe058a5.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/balancete-1d3cd9c4fe.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/balancete-ea0aceaafc.m4a",
+  },
+  extrato: {
+    "lançado!": "vozes/extrato-ff8d2d70c8.m4a",
+    "extrato conferido, {nome}. cada lançamento teu fica registrado comigo - e acerto bom rende o dobro de respeito.": "vozes/extrato-836d13ad75.m4a",
+    "extrato aberto, {nome}. sem rodeio: manda a primeira questão.": "vozes/extrato-325fd401ad.m4a",
+    "saldo conferido. hoje a gente movimenta conhecimento, direto ao ponto.": "vozes/extrato-80b1ef106d.m4a",
+    "lançado e conferido. acerto limpo, {nome}.": "vozes/extrato-33a20eb9cf.m4a",
+    "crédito confirmado no extrato. continue assim.": "vozes/extrato-044e91c9a2.m4a",
+    "movimentação aprovada. sem tarifa de erro por aqui.": "vozes/extrato-a9eb8a9a03.m4a",
+    "lançamento estornado, {nome}. lê a explicação e corrige o registro.": "vozes/extrato-e969482696.m4a",
+    "divergência no extrato. confere e lança de novo, sem pressa e sem erro.": "vozes/extrato-d24871eb73.m4a",
+    "sequência de créditos confirmados. extrato bonito, {nome}.": "vozes/extrato-0f9e0c7502.m4a",
+    "inatividade registrada no extrato, {nome}: cobrança lançada. volta a movimentar.": "vozes/extrato-e4724e75e2.m4a",
+    "conta parada gera tarifa. volta e joga antes da próxima cobrança.": "vozes/extrato-ac215656e7.m4a",
+    "extrato do dia conferido, {nome}. bora movimentar esse conhecimento?": "vozes/extrato-5110538f33.m4a",
+    "saldo em ordem por aqui. pronto pra primeira movimentação?": "vozes/extrato-1d2e22b23a.m4a",
+    "sem rodeio, {nome}: hoje tem fechamento. manda a primeira.": "vozes/extrato-0f407f0d1c.m4a",
+    "confere o histórico do fato, {nome}: de onde veio, pra onde vai.": "vozes/extrato-89cdd7c81b.m4a",
+    "extrato bom se lê linha a linha. relê a questão com atenção.": "vozes/extrato-f949ad67c3.m4a",
+    "direto ao ponto: natureza da conta, depois o lado. sem atalho.": "vozes/extrato-432a630501.m4a",
+    "crédito confirmado, {nome}. lançamento impecável.": "vozes/extrato-a351ee840d.m4a",
+    "registrado e conferido. é assim que se faz.": "vozes/extrato-43b16ec7d5.m4a",
+    "estorno registrado. lê a explicação e corrige, {nome}.": "vozes/extrato-d7bc9a8575.m4a",
+    "divergência encontrada. a próxima linha a gente acerta.": "vozes/extrato-eb2e92f228.m4a",
+    "sequência de créditos sem estorno. extrato de respeito, {nome}.": "vozes/extrato-c9f90fe980.m4a",
+    "extrato fechado no positivo, {nome}. vitória conferida e carimbada.": "vozes/extrato-511cbce942.m4a",
+    "partida liquidada com saldo de campeão. direto ao ponto.": "vozes/extrato-b7f6c3c211.m4a",
+    "quase fechou no positivo, {nome}. um ajuste e liquida.": "vozes/extrato-09e70f4aa9.m4a",
+    "saldo negativo hoje... amanhã a gente movimenta de novo, sem drama.": "vozes/extrato-2fec66ebb3.m4a",
+    "não fechou, {nome}. revisa o extrato de erros e volta.": "vozes/extrato-34a4d1a68e.m4a",
+    "quer me vencer, {nome}? meu extrato não tem estorno. pode tentar.": "vozes/extrato-1c9d99b169.m4a",
+    "saldo conferido e postura firme. vem que eu registro tudo.": "vozes/extrato-a12726f9c5.m4a",
+    "débito inesperado no meu extrato... bem jogado, {nome}.": "vozes/extrato-02a1dfb800.m4a",
+    "opa. essa movimentação eu não tinha previsto.": "vozes/extrato-6024b9b092.m4a",
+    "você fechou meu extrato no negativo dessa vez, {nome}. revanche registrada.": "vozes/extrato-d2dd2a42b4.m4a",
+    "vitória lançada e conferida. extrato campeão, {nome}!": "vozes/extrato-df4a31965d.m4a",
+    "acertou em cheio no meu coração, {nome}!": "vozes/extrato-71f2e6b7d6.m4a",
+    "hmm, {nome}... será que hoje cai débito ou crédito?": "vozes/extrato-a391878d3d.m4a",
+    "uau! você me pegou de surpresa, {nome}!": "vozes/extrato-201473f801.m4a",
+    "olha esse porte de quem fecha balanço, {nome}.": "vozes/extrato-babb6e1203.m4a",
+    "adoro jogar contigo, {nome}. de verdade.": "vozes/extrato-d5c33c98aa.m4a",
+    "vence hoje, {nome}! brincadeira... ou não. bora jogar?": "vozes/extrato-4a5a08c015.m4a",
+    "tô tristinho sem partida, {nome}. joga uma comigo?": "vozes/extrato-d6c5858bca.m4a",
+    "bocejo... me acorda com uma lição, {nome}?": "vozes/extrato-f0efa6666a.m4a",
+    "girei demais no provador, {nome}. tô tonto!": "vozes/extrato-eb2b47c2bb.m4a",
+    "pensando aqui, {nome}: ativo aumenta com...?": "vozes/extrato-6cc59504da.m4a",
+    "dica da cláusula escondida, por minha conta: presta atenção nessa.": "vozes/extrato-9cbf1fb8a6.m4a",
+    "eliminei uma opção errada pra você. sobrou o caminho certo... e as pegadinhas.": "vozes/extrato-c0766f8f41.m4a",
+    "+15 segundos no relógio. respira e pensa.": "vozes/extrato-f59dc147c3.m4a",
+    "pulou! sem estresse - a próxima pode ser a tua.": "vozes/extrato-e5762b9089.m4a",
+    "moedas em dobro ativadas: acertou essa, o prêmio dobra!": "vozes/extrato-4232e9e264.m4a",
+    "escudo ativado: se errar, tua sequência sobrevive.": "vozes/extrato-51a435369d.m4a",
+    "ufa! o escudo segurou tua sequência. lê a explicação e segue.": "vozes/extrato-45392254f8.m4a",
+    "modo revisão: só o que escapou antes, sem relógio e sem cobrança. acertou, sai da lista!": "vozes/extrato-a1c35862a9.m4a",
+    "cobrança lançada!": "vozes/extrato-4ed9bd3294.m4a",
+    "pronto, {nome}! agora eu falo de verdade, do meu jeitinho. cada pet tem a própria personalidade: toca na gente que sai uma frase nova a cada toque!": "vozes/extrato-c32f65e6f4.m4a",
+    "última questão, {nome}! fecha com chave de ouro:": "vozes/extrato-f911c892c6.m4a",
+    "metade da partida, {nome}!": "vozes/extrato-532c2fba4c.m4a",
+    "certificado emitido, {nome}! você fechou a trilha inteira. que orgulho!": "vozes/extrato-20389ac7bd.m4a",
+    "começou o duelo online, {nome}!": "vozes/extrato-84c17b297f.m4a",
+    "você venceu o duelo online, {nome}!": "vozes/extrato-c538a51736.m4a",
+    "empate no duelo online! revanche pra desempatar, {nome}?": "vozes/extrato-3d904e4947.m4a",
+    "não foi dessa vez no online, {nome}.": "vozes/extrato-971093f081.m4a",
+    "determinado, {nome}! hoje esse balanço fecha, custe o que custar.": "vozes/extrato-0801a6763d.m4a",
+    "ai, {nome}... você tocou em mim. fiquei vermelhinho, mas adorei.": "vozes/extrato-3306b8b127.m4a",
   },
 };
 
@@ -3925,7 +4317,40 @@ function startEngine(){
               "Perfeito! Vou imprimir esse acerto em duas vias e colar na parede!"],
       erro:["Nota denegada dessa vez, gente... lê a explicação e reemite na próxima, tá? Vai dar certo!",
             "Ops, erro de digitação fiscal! Corrige e transmite de novo, rápido, que eu tô torcendo!"],
-      sequencia:"Sequência autorizada pela SEFAZ do meu coração! Que emissão linda, gente, que emissão linda!" }
+      sequencia:"Sequência autorizada pela SEFAZ do meu coração! Que emissão linda, gente, que emissão linda!" },
+    { id:"pix", nome:"Pix, o Instantâneo", role:"Pagamento instantâneo", preco:500, cor:"#d9f4e7",
+      desc:"Losango verde-água, raio no peito e pressa de quem liquida em segundos: o Pix chegou pra acelerar teu fechamento — com ele, o relógio ganha folga e cada acerto cai na conta com moeda extra.",
+      perk:"Poder: +10 segundos nos modos contra o relógio e +1 moeda em cada acerto — velocidade com rendimento.",
+      inicio:["Chave Pix conferida, Iago! Manda a primeira que eu respondo na velocidade da luz!",
+              "Saldo na tela, dedo no botão: bora fechar esse balanço em tempo real?"],
+      acerto:["CAIU! Acerto instantâneo, sem taxa e sem espera! Próxima, próxima!",
+              "Pix confirmado! Esse lançamento chegou em segundos, do jeitinho que eu gosto!",
+              "Isso! Nem deu tempo de piscar e o acerto já caiu na conta!"],
+      erro:["Ops, transferência recusada... lê a explicação e manda de novo, rápido!",
+            "Esse Pix voltou, Iago. Confere a chave — digo, a conta — e tenta outra vez!"],
+      sequencia:"Sequência em tempo real! Um acerto atrás do outro, sem fila nenhuma!" },
+    { id:"balancete", nome:"Bia Balancete", role:"Conferente de colunas", preco:1000, cor:"#dbe8ff",
+      desc:"Folha quadriculada, coluna do débito e coluna do crédito sempre batendo: a Bia confere tudo com calma e, quando você erra, acha a diferença antes da cobrança — que cai pela metade.",
+      perk:"Poder: a cobrança de erro cai pela metade (XP e moedas) — ela acha a diferença antes de cobrar.",
+      inicio:["Balancete aberto, Iago. Vamos conta por conta, com calma e precisão?",
+              "Totais conferidos e batendo. Pode mandar a primeira, no teu ritmo."],
+      acerto:["Débito igual a crédito. Acerto registrado e conferido, Iago.",
+              "Perfeito: a coluna fechou sem diferença de um centavo.",
+              "Isso. Lançamento limpo, como um balancete bem feito."],
+      erro:["Diferença encontrada, Iago. Lê a explicação e a gente ajusta a coluna.",
+            "Não bateu dessa vez. Sem pressa: confere onde a conta divergiu."],
+      sequencia:"Sequência conferida linha a linha: tudo batendo, Iago!" },
+    { id:"extrato", nome:"Otto Extrato", role:"Extrato bancário sério", preco:1600, cor:"#e7e0ff",
+      desc:"Cabeçalho de banco, linhas conferidas e carimbo de CONFERIDO: o Otto registra cada acerto teu com seriedade de gerente — e paga o maior rendimento do jogo por isso.",
+      perk:"Poder: +4 XP e +4 moedas em cada acerto — o maior rendimento do jogo.",
+      inicio:["Extrato aberto, Iago. Sem rodeio: manda a primeira questão.",
+              "Saldo conferido. Hoje a gente movimenta conhecimento, direto ao ponto."],
+      acerto:["Lançado e conferido. Acerto limpo, Iago.",
+              "Crédito confirmado no extrato. Continue assim.",
+              "Movimentação aprovada. Sem tarifa de erro por aqui."],
+      erro:["Lançamento estornado, Iago. Lê a explicação e corrige o registro.",
+            "Divergência no extrato. Confere e lança de novo, sem pressa e sem erro."],
+      sequencia:"Sequência de créditos confirmados. Extrato bonito, Iago." }
   ];
 
   /* Pets 2D bem detalhados: gradiente, sombra, brilho, acessório próprio
@@ -3948,7 +4373,7 @@ function startEngine(){
     }
     function brows(x1, x2, y, r){
       var by = y - r - 5, d = r + 3;
-      if(mood==="angry")
+      if(mood==="angry" || mood==="determined")
         return '<path d="M'+(x1-d)+' '+(by-3)+' L'+(x1+d-2)+' '+(by+4)+' M'+(x2+d)+' '+(by-3)+' L'+(x2-d+2)+' '+(by+4)+'" fill="none" '+S+'/>';
       if(mood==="sad")
         return '<path d="M'+(x1-d)+' '+(by+3)+' L'+(x1+d-2)+' '+(by-4)+' M'+(x2+d)+' '+(by+3)+' L'+(x2-d+2)+' '+(by-4)+'" fill="none" '+S+'/>';
@@ -3986,7 +4411,7 @@ function startEngine(){
         return '<g class="eyes">'+out+'</g>';
       }
       var dx = mood==="curious" ? r*.34 : mood==="thinking" ? -r*.3 : 0;
-      var dy = mood==="sad" ? r*.34 : mood==="curious" || mood==="thinking" ? -r*.3 : mood==="surprised" ? -r*.12 : r*.08;
+      var dy = mood==="sad" || mood==="shy" ? r*.34 : mood==="curious" || mood==="thinking" ? -r*.3 : mood==="surprised" ? -r*.12 : r*.08;
       var pr = mood==="surprised" ? r*.34 : r*.52;
       function eye(x){
         return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+(r*1.2)+'" fill="#fff" '+S+'/>'
@@ -4024,13 +4449,19 @@ function startEngine(){
         return '<path d="M'+(x1+2)+' '+(y+w*.2)+' Q'+cx+' '+(y+w*.02)+' '+(x2-1)+' '+(y+w*.26)+'" fill="none" stroke="#0b2b23" stroke-width="3.6" stroke-linecap="round"/>';
       if(mood==="dizzy")
         return '<path d="M'+x1+' '+(y+w*.2)+' q'+(w*.25)+' '+(-w*.34)+' '+(w*.5)+' 0 q'+(w*.25)+' '+(w*.34)+' '+(w*.5)+' 0" fill="none" stroke="#0b2b23" stroke-width="3.6" stroke-linecap="round"/>';
+      if(mood==="determined")
+        return '<path d="M'+(x1+1)+' '+(y+w*.3)+' Q'+cx+' '+(y+w*.48)+' '+(x2-1)+' '+(y+w*.22)+'" fill="none" stroke="#0b2b23" stroke-width="4.2" stroke-linecap="round"/>';
+      if(mood==="shy")
+        return '<path d="M'+(cx-w*.22)+' '+(y+w*.3)+' Q'+cx+' '+(y+w*.55)+' '+(cx+w*.22)+' '+(y+w*.3)+'" fill="none" stroke="#0b2b23" stroke-width="3.4" stroke-linecap="round"/>';
       return '<path d="M'+x1+' '+y+' Q'+cx+' '+(y+w*.55)+' '+x2+' '+y+'" fill="none" stroke="#0b2b23" stroke-width="3.6" stroke-linecap="round"/>';
     }
     function smile(y, cx, w){ return mouthAt(cx||60, y, w||20); }
     function blush(x1, x2, y){
-      var op = (mood==="happy"||mood==="love"||mood==="angry") ? .95 : mood==="sad"||mood==="sleepy" ? .4 : .7;
-      return '<ellipse cx="'+x1+'" cy="'+y+'" rx="7" ry="4.4" fill="#ff9eb5" opacity="'+op+'"/>'
-        +'<ellipse cx="'+x2+'" cy="'+y+'" rx="7" ry="4.4" fill="#ff9eb5" opacity="'+op+'"/>';
+      var op = (mood==="happy"||mood==="love"||mood==="angry"||mood==="shy") ? .95 : mood==="sad"||mood==="sleepy" ? .4 : .7;
+      return '<ellipse cx="'+x1+'" cy="'+y+'" rx="8.6" ry="5.2" fill="#ff8fab" opacity="'+op+'"/>'
+        +'<ellipse cx="'+x2+'" cy="'+y+'" rx="8.6" ry="5.2" fill="#ff8fab" opacity="'+op+'"/>'
+        +'<path d="M'+(x1-3)+' '+(y-1)+' l2.4 2.4 M'+(x1+1)+' '+(y-1.6)+' l2.4 2.4" stroke="#ff6b9a" stroke-width="1.7" stroke-linecap="round" opacity="'+op+'"/>'
+        +'<path d="M'+(x2-3)+' '+(y-1)+' l2.4 2.4 M'+(x2+1)+' '+(y-1.6)+' l2.4 2.4" stroke="#ff6b9a" stroke-width="1.7" stroke-linecap="round" opacity="'+op+'"/>';
     }
     function shine(x, y, rx){
       return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+(rx*.42)+'" fill="#fff" opacity=".45" transform="rotate(-24 '+x+' '+y+')"/>';
@@ -4048,10 +4479,10 @@ function startEngine(){
         +'<ellipse cx="60" cy="112" rx="22" ry="4" fill="#0b2b23" opacity=".14"/>';
     }
     function feet(c, sole){
-      return '<g><ellipse cx="45" cy="108" rx="11" ry="6.5" fill="'+c+'" '+S+'/>'
+      return '<g class="foot-l"><ellipse cx="45" cy="108" rx="11" ry="6.5" fill="'+c+'" '+S+'/>'
         +'<path d="M35 110.5 Q45 114 55 110.5" fill="none" stroke="'+(sole||"#fff")+'" stroke-width="2.6" stroke-linecap="round"/>'
         +'<ellipse cx="41" cy="105.5" rx="4" ry="2" fill="#fff" opacity=".5"/></g>'
-        +'<g><ellipse cx="75" cy="108" rx="11" ry="6.5" fill="'+c+'" '+S+'/>'
+        +'<g class="foot-r"><ellipse cx="75" cy="108" rx="11" ry="6.5" fill="'+c+'" '+S+'/>'
         +'<path d="M65 110.5 Q75 114 85 110.5" fill="none" stroke="'+(sole||"#fff")+'" stroke-width="2.6" stroke-linecap="round"/>'
         +'<ellipse cx="71" cy="105.5" rx="4" ry="2" fill="#fff" opacity=".5"/></g>';
     }
@@ -4310,6 +4741,63 @@ function startEngine(){
         + '<text x="82" y="60.5" text-anchor="middle" font-size="5.8" font-weight="900" fill="#07855f" font-family="Nunito,sans-serif">ZADA</text></g>'
         + arms("#ffe0ea","#ffe3c2") + feet("#d6336c","#ffe0ea") + '</g>';
     }
+
+    else if(id==="pix"){
+      defs = grad("px","#5eead4","#0d9488") + grad("pxb","#fff0b3","#ffb703");
+      inner = shadow() + sparkles("#2dd4bf") + '<g class="bob">'
+        + '<path d="M60 6 Q64 6 67 10 L104 46 Q108 50 104 55 L67 104 Q64 108 60 108 Q56 108 53 104 L16 55 Q12 50 16 46 L53 10 Q56 6 60 6 Z" fill="url(#px'+u+')" '+S+'/>'
+        + '<path d="M60 20 L90 51 L60 93 L30 51 Z" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55"/>'
+        + shine(44,34,10)
+        + '<path class="coin-spin" d="M66 14 L50 36 L60 36 L54 50 L72 28 L61 28 Z" fill="url(#pxb'+u+')" '+thin+'/>'
+        + eyes(47,73,58,6,"#04332e") + blush(35,85,69)
+        + (mood==="idle" ? '<path d="M50 74 Q60 82 70 74" fill="none" '+S+'/>' : mouthAt(60,72,19))
+        + '<path d="M38 90 q22 8 44 0" fill="none" stroke="#ccfbf1" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 8"/>'
+        + arms("#0d9488","#ccfbf1") + feet("#0f766e","#5eead4") + '</g>';
+    }
+    else if(id==="balancete"){
+      defs = grad("bl","#ffffff","#dbe8ff") + lin("bhdr","#4d8dff","#1c56c9");
+      var rows = "";
+      for(var r3=0;r3<3;r3++){
+        var ry = 82+r3*8;
+        rows += '<path d="M34 '+ry+' h18 M68 '+ry+' h18" stroke="#b9cdf2" stroke-width="3.4" stroke-linecap="round"/>';
+      }
+      inner = shadow() + sparkles("#7aa8ff") + '<g class="bob">'
+        + '<rect x="27" y="10" width="66" height="97" rx="9" fill="url(#bl'+u+')" '+S+'/>'
+        + '<path d="M27 19 Q27 10 36 10 L84 10 Q93 10 93 19 L93 29 L27 29 Z" fill="url(#bhdr'+u+')"/>'
+        + '<text x="60" y="24.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff" font-family="Nunito,sans-serif" letter-spacing=".8">BALANCETE</text>'
+        + '<path d="M60 33 v70" stroke="#b9cdf2" stroke-width="2.6" stroke-dasharray="3 4"/>'
+        + '<text x="43" y="41" text-anchor="middle" font-size="9" font-weight="900" fill="#1c56c9" font-family="Nunito,sans-serif">DÉBITO</text>'
+        + '<text x="77" y="41" text-anchor="middle" font-size="9" font-weight="900" fill="#d6336c" font-family="Nunito,sans-serif">CRÉDITO</text>'
+        + shine(42,50,9)
+        + eyes(46,74,56,5.6,"#16305e") + blush(35,85,67)
+        + (mood==="idle" ? '<path d="M51 71 Q60 78 69 71" fill="none" '+S+'/>' : mouthAt(60,69,18))
+        + rows
+        + '<path d="M32 104 h56" stroke="#1c56c9" stroke-width="3" stroke-linecap="round"/>'
+        + '<circle cx="83" cy="96" r="10" fill="rgba(255,255,255,.6)" stroke="#0da678" stroke-width="3"/>'
+        + '<path d="M78 96 l3.6 3.6 L89 92" fill="none" stroke="#07855f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        + arms("#dbe8ff","#ffe3c2") + feet("#1c56c9","#dbe8ff") + '</g>';
+    }
+    else if(id==="extrato"){
+      defs = grad("ex","#ffffff","#e7e0ff") + lin("ehdr","#3b2d8f","#241a5e");
+      var lines = "";
+      [[80,"+ 1.500","#07855f"],[89,"- 320","#d63a26"],[98,"+ 800","#07855f"]].forEach(function(l){
+        lines += '<path d="M34 '+l[0]+' h20" stroke="#c9bff2" stroke-width="3.4" stroke-linecap="round"/>'
+          + '<text x="86" y="'+(l[0]+3)+'" text-anchor="end" font-size="7.6" font-weight="900" fill="'+l[2]+'" font-family="monospace">'+l[1]+'</text>';
+      });
+      inner = shadow() + sparkles("#a78bfa") + '<g class="bob">'
+        + '<rect x="27" y="10" width="66" height="97" rx="9" fill="url(#ex'+u+')" '+S+'/>'
+        + '<path d="M27 19 Q27 10 36 10 L84 10 Q93 10 93 19 L93 30 L27 30 Z" fill="url(#ehdr'+u+')"/>'
+        + '<text x="60" y="25" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="Nunito,sans-serif" letter-spacing="1.2">EXTRATO</text>'
+        + '<path d="M34 36 h34 M34 42 h24" stroke="#c9bff2" stroke-width="3.2" stroke-linecap="round"/>'
+        + '<text x="86" y="42" text-anchor="end" font-size="7" font-weight="900" fill="#3b2d8f" font-family="monospace">AG 0001</text>'
+        + shine(42,52,9)
+        + eyes(47,73,56,5.8,"#241a5e") + blush(36,84,67)
+        + (mood==="idle" ? '<path d="M51 72 h18" fill="none" '+S+'/>' : mouthAt(60,70,18))
+        + lines
+        + '<g class="stamp-bounce"><rect x="58" y="60" width="38" height="14" rx="4" fill="rgba(255,255,255,.55)" stroke="#3b2d8f" stroke-width="2.8" transform="rotate(-10 77 67)"/>'
+        + '<text x="77" y="70" text-anchor="middle" font-size="6.8" font-weight="900" fill="#3b2d8f" font-family="Nunito,sans-serif" transform="rotate(-10 77 67)">CONFERIDO</text></g>'
+        + arms("#e7e0ff","#ffe3c2") + feet("#3b2d8f","#e7e0ff") + '</g>';
+    }
     else if(id==="lumi"){
       defs = grad("lb","#fff8cf","#ffb703") + grad("base","#b8c9c2","#6f8a80");
       var glow = "";
@@ -4358,7 +4846,12 @@ function startEngine(){
         + eyes(48,72,49,6.2,"#5b3a00") + blush(37,83,61) + smile(60)
         + arms("#ffb703","#ffe3c2") + feet("#e0523d") + '</g>';
     }
-    return '<svg viewBox="0 0 120 120" aria-hidden="true"><defs>'+defs+'</defs>'+inner+'</svg>';
+    var cute = '<ellipse cx="42" cy="30" rx="17" ry="8" fill="#ffffff" opacity=".20" transform="rotate(-24 42 30)"/>';
+    if(mood==="happy" || mood==="love" || mood==="shy" || mood==="proud"){
+      cute += '<path class="cute-heart h1" d="M16 34 q-6-9-13-3 q-6 5 0 12 l13 10 l13-10 q6-7 0-12 q-7-6-13 3" fill="#ff8fab" transform="scale(.44) translate(6 10)"/>'
+        + '<path class="cute-heart h2" d="M16 34 q-6-9-13-3 q-6 5 0 12 l13 10 l13-10 q6-7 0-12 q-7-6-13 3" fill="#ffb3cd" transform="scale(.5) translate(196 20)"/>';
+    }
+    return '<svg viewBox="0 0 120 120" aria-hidden="true"><defs>'+defs+'</defs>'+inner+cute+'</svg>';
   }
 
   function coinSVG(){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#ffd34d" stroke="#0b2b23" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#0b2b23" font-family="Nunito,sans-serif">$</text></svg>'; }
@@ -4405,7 +4898,19 @@ function startEngine(){
     nota:{ especie:"Nota fiscal eletrônica", som:"Autorizada!", humor:"empolgada", personalidadeDesc:"fala animadíssima, contando tudo pra todo mundo", frase:"Chave de acesso, selo e DANFE, gente! Comigo, cada acerto vira crédito e cada dia jogado vira documento válido! Amo!",
              stats:{Precisão:93, Velocidade:84, Carisma:96},
              cobranca:["Uso denegado! Sumiu do jogo e a fiscalização lançou a cobrança: XP e moedas a menos! Volta, gente, volta!",
-                       "Documento parado não gera crédito, querido! Volta e emite um acerto, vai, vai!"] }
+                       "Documento parado não gera crédito, querido! Volta e emite um acerto, vai, vai!"] },
+    pix:{ especie:"Pagamento Pix", som:"Pix caiu!", humor:"elétrico", personalidadeDesc:"fala em rajada curta, tudo em segundos, sem paciência pra fila", frase:"Pix caiu, Iago! Eu sou o pagamento instantâneo em pessoa: acerto teu cai na conta em segundos, sem fila e sem espera!",
+             stats:{Precisão:82, Velocidade:100, Carisma:90},
+             cobranca:["Ei, sumiu! Pix parado não rende: volta e joga, que a cobrança já caiu!",
+                       "Transferência de cobrança enviada, Iago: XP e moedas a menos. Volta logo!"] },
+    balancete:{ especie:"Balancete conferido", som:"Bateu!", humor:"metódica", personalidadeDesc:"fala com calma, conferindo coluna por coluna", frase:"Coluna do débito, coluna do crédito, tudo conferido, Iago. Comigo, o balancete sempre bate — e a cobrança de erro cai pela metade.",
+             stats:{Precisão:98, Velocidade:60, Carisma:80},
+             cobranca:["Coluna em aberto, Iago: sumiu do jogo e a cobrança entrou no balancete.",
+                       "Diferença por inatividade registrada. Volta e fecha essa conta comigo."] },
+    extrato:{ especie:"Extrato bancário", som:"Lançado!", humor:"sério", personalidadeDesc:"fala direto, sem rodeio, como gerente de banco", frase:"Extrato conferido, Iago. Cada lançamento teu fica registrado comigo — e acerto bom rende o dobro de respeito.",
+             stats:{Precisão:94, Velocidade:70, Carisma:75},
+             cobranca:["Inatividade registrada no extrato, Iago: cobrança lançada. Volta a movimentar.",
+                       "Conta parada gera tarifa. Volta e joga antes da próxima cobrança."] }
   };
   CHARACTERS.forEach(function(ch){
     var ex = CHAR_EXTRA[ch.id] || {};
@@ -4658,6 +5163,78 @@ function startEngine(){
           "Opa, doeu! Tá afiado hoje, hein? Continua que eu quero ver, adoro um desafio!"],
       caiu:["Você me apagou dessa vez, Iago... mas amanhã eu nasço de novo pra revanche, rindo!"],
       ganhou:["Brilhei mais forte hoje! Mas ó: você lutou bonito, Iago, bonito mesmo!"]
+    },
+    pix: {
+      oi:["Pix caiu, Iago! Cheguei em segundos, como sempre. Bora jogar?",
+          "Chave conferida, saldo pronto: hoje o acerto é instantâneo!",
+          "Sem fila, sem espera, sem desculpa: manda a primeira questão!"],
+      pensando:["Pensa rápido, mas pensa certo: natureza da conta primeiro, velocidade depois!",
+          "Em segundos eu confiro: esse fato aumenta ou diminui a conta, Iago?",
+          "Relê o comando rapidinho — Pix bom é Pix sem erro de chave!"],
+      acerto:["CAIU NA CONTA! Acerto instantâneo, Iago!",
+          "Confirmado em segundos! É assim que se lança!"],
+      erro:["Recusado dessa vez... confere e reenvia, vai!",
+          "Esse voltou pra conta de origem. Lê a explicação e manda de novo!"],
+      sequencia:"Sequência instantânea! Tá caindo acerto sem parar!",
+      vitoria:["Partida liquidada em tempo real, Iago! Vitória instantânea!",
+          "Fechamos! Nem o Banco Central esperava tanta velocidade!"],
+      quase:["Quase caiu tudo, Iago! Mais um empurrão e liquida de vez!"],
+      derrota:["Hoje a transferência não fechou... amanhã a gente reenvia, combinado?",
+          "Saldo em aberto, mas Pix não desiste: revisa e volta!"],
+      provoca:["Quer me vencer, Iago? Eu respondo em segundos. Segura essa velocidade!",
+          "Minha chave é acerto e meu limite é infinito. Pode vir!"],
+      apanhando:["Ai! Esse acerto caiu rápido demais pra mim!",
+          "Opa! Transferência recebida... e doeu, viu?"],
+      caiu:["Você liquidou comigo dessa vez, Iago. Mas Pix sempre volta em segundos!"],
+      ganhou:["Vitória instantânea! Caiu na minha conta e não sai mais!"]
+    },
+    balancete: {
+      oi:["Oi, Iago. Balancete do dia aberto e conferido. Bora jogar com calma?",
+          "Totais batendo por aqui. E aí, pronto pra fechar o teu também?",
+          "Conta por conta, sem pressa e sem erro: é assim que eu gosto, Iago."],
+      pensando:["Respira e separa: primeiro a natureza da conta, depois o lado do lançamento.",
+          "Confere o fato com calma, Iago. Balancete bom não se faz na pressa.",
+          "Uma coluna de cada vez: o que aumenta, o que diminui?"],
+      acerto:["Bateu! Débito e crédito em harmonia, Iago.",
+          "Conferido e aprovado. Que lançamento bonito."],
+      erro:["Diferença de um lançamento, Iago. Lê a explicação que a gente corrige.",
+          "Não fechou dessa vez, mas diferença achada é meio caminho andado."],
+      sequencia:"Sequência sem diferença nenhuma. Meu balancete tá orgulhoso, Iago!",
+      vitoria:["Balancete fechado e partida vencida, Iago. Tudo conferido!",
+          "Vitória com totais batendo: é a minha favorita."],
+      quase:["Quase fechou, Iago. Falta ajustar uma coisinha só."],
+      derrota:["Hoje ficou diferença em aberto... amanhã a gente concilia, combinado?",
+          "Não bateu, Iago. Revisa os erros que eu guardo as colunas pra você."],
+      provoca:["Quer me vencer, Iago? Meu balancete não tem diferença. Boa sorte.",
+          "Pode vir: minhas colunas estão conferidas e prontas."],
+      apanhando:["Opa, diferença detectada nas minhas colunas... bem jogado, Iago.",
+          "Esse acerto desbalanceou meu balancete. Impressionante."],
+      caiu:["Você achou minha diferença, Iago. Aceito — e já abro o próximo balancete."],
+      ganhou:["Totais batendo e vitória registrada. Balancete perfeito, Iago!"]
+    },
+    extrato: {
+      oi:["Extrato do dia conferido, Iago. Bora movimentar esse conhecimento?",
+          "Saldo em ordem por aqui. Pronto pra primeira movimentação?",
+          "Sem rodeio, Iago: hoje tem fechamento. Manda a primeira."],
+      pensando:["Confere o histórico do fato, Iago: de onde veio, pra onde vai.",
+          "Extrato bom se lê linha a linha. Relê a questão com atenção.",
+          "Direto ao ponto: natureza da conta, depois o lado. Sem atalho."],
+      acerto:["Crédito confirmado, Iago. Lançamento impecável.",
+          "Registrado e conferido. É assim que se faz."],
+      erro:["Estorno registrado. Lê a explicação e corrige, Iago.",
+          "Divergência encontrada. A próxima linha a gente acerta."],
+      sequencia:"Sequência de créditos sem estorno. Extrato de respeito, Iago.",
+      vitoria:["Extrato fechado no positivo, Iago. Vitória conferida e carimbada.",
+          "Partida liquidada com saldo de campeão. Direto ao ponto."],
+      quase:["Quase fechou no positivo, Iago. Um ajuste e liquida."],
+      derrota:["Saldo negativo hoje... amanhã a gente movimenta de novo, sem drama.",
+          "Não fechou, Iago. Revisa o extrato de erros e volta."],
+      provoca:["Quer me vencer, Iago? Meu extrato não tem estorno. Pode tentar.",
+          "Saldo conferido e postura firme. Vem que eu registro tudo."],
+      apanhando:["Débito inesperado no meu extrato... bem jogado, Iago.",
+          "Opa. Essa movimentação eu não tinha previsto."],
+      caiu:["Você fechou meu extrato no negativo dessa vez, Iago. Revanche registrada."],
+      ganhou:["Vitória lançada e conferida. Extrato campeão, Iago!"]
     }
   };
   CHARACTERS.forEach(function(ch){
@@ -4720,13 +5297,25 @@ function startEngine(){
     { id:"gravatalonga", nome:"Gravata do Auditor", slot:"pescoco", slotNome:"Pescoço", preco:130, cor:"var(--blue-soft)",
       desc:"A gravata oficial de quem entra na entrevista já parecendo da firma." },
     { id:"prancheta", nome:"Prancheta do Inventário", slot:"costas", slotNome:"Costas", preco:240, cor:"var(--green-soft)",
-      desc:"Checklist na mão e olho no estoque: contagem física com estilo." }
+      desc:"Checklist na mão e olho no estoque: contagem física com estilo." },
+    { id:"formatura", nome:"Capelo da Formatura", slot:"cabeca", slotNome:"Cabeça", preco:300, cor:"var(--purple-soft)",
+      desc:"Pra quem fechou a trilha e quer foto de formado no balanço." },
+    { id:"lupa", nome:"Lupa do Auditor", slot:"rosto", slotNome:"Rosto", preco:210, cor:"var(--blue-soft)",
+      desc:"Enxerga distorção relevante até em letra miúda de nota explicativa." },
+    { id:"cracha", nome:"Crachá do Auditor", slot:"pescoco", slotNome:"Pescoço", preco:170, cor:"var(--green-soft)",
+      desc:"Acesso liberado à sala de reunião, ao razão e ao cafezinho da firma." },
+    { id:"colar", nome:"Colar de Moedas", slot:"pescoco", slotNome:"Pescoço", preco:260, cor:"var(--amber-soft)",
+      desc:"Cada moeda é um acerto guardado. Ostentação contábil aprovada." },
+    { id:"escudo", nome:"Escudo do Balanço", slot:"costas", slotNome:"Costas", preco:420, cor:"var(--blue-soft)",
+      desc:"Protege contra cobrança, distorção e chute em questão de banca." },
+    { id:"jetpack", nome:"Jetpack do Fechamento", slot:"costas", slotNome:"Costas", preco:800, cor:"var(--coral-soft)",
+      desc:"Pra voar do balancete direto pro certificado, sem escala. Item de lenda." }
   ];
   function outfitById(id){
     for(var i=0;i<OUTFITS.length;i++) if(OUTFITS[i].id===id) return OUTFITS[i];
     return null;
   }
-  function outfitSVG(id){
+  function outfitPaths(id){
     var s = 'stroke="#0b2b23" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"';
     var open = '<svg class="outfit-layer" viewBox="0 0 120 120" aria-hidden="true">';
     if(id==="bone") return open
@@ -4818,13 +5407,88 @@ function startEngine(){
       +'<rect x="6" y="52" width="30" height="44" rx="5" fill="#f3e5c3" '+s+' transform="rotate(-9 21 74)"/>'
       +'<rect x="14" y="47" width="13" height="9" rx="3" fill="#ffb703" '+s+' transform="rotate(-9 21 74)"/>'
       +'<path d="M13 66 h15 M13 76 h15 M13 86 h10" stroke="#c9bfa4" stroke-width="3.2" stroke-linecap="round" transform="rotate(-9 21 74)"/></svg>';
+
+    if(id==="formatura") return open
+      +'<path d="M60 8 L104 26 L60 44 L16 26 Z" fill="#241a5e" '+s+'/>'
+      +'<path d="M38 34 L38 50 Q60 60 82 50 L82 34 L60 44 Z" fill="#3b2d8f" '+s+'/>'
+      +'<path d="M104 26 L104 48" stroke="#ffb703" stroke-width="4" stroke-linecap="round"/>'
+      +'<circle cx="104" cy="52" r="5.5" fill="#ffb703" '+s+'/>'
+      +'<circle cx="60" cy="26" r="4.5" fill="#ffd34d" '+s+'/></svg>';
+    if(id==="lupa") return open
+      +'<circle cx="76" cy="50" r="19" fill="rgba(186,230,253,.45)" stroke="#1c56c9" stroke-width="5.5"/>'
+      +'<path d="M66 40 Q72 34 80 36" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".8"/>'
+      +'<path d="M90 64 L106 84" stroke="#0b2b23" stroke-width="9" stroke-linecap="round"/>'
+      +'<path d="M90 64 L106 84" stroke="#ffb703" stroke-width="4.5" stroke-linecap="round"/></svg>';
+    if(id==="cracha") return open
+      +'<path d="M44 72 L56 92 M76 72 L64 92" fill="none" stroke="#0da678" stroke-width="6" stroke-linecap="round"/>'
+      +'<rect x="44" y="90" width="32" height="24" rx="5" fill="#ffffff" '+s+'/>'
+      +'<rect x="44" y="90" width="32" height="8" rx="4" fill="#0da678"/>'
+      +'<circle cx="53" cy="105" r="4.5" fill="#ffd34d" '+s+'/>'
+      +'<path d="M61 102 h10 M61 108 h8" stroke="#9fd8bc" stroke-width="3" stroke-linecap="round"/></svg>';
+    if(id==="colar") return open
+      +'<path d="M34 74 Q60 104 86 74" fill="none" stroke="#b97e00" stroke-width="3.4" stroke-dasharray="1 6" stroke-linecap="round"/>'
+      +'<circle cx="40" cy="84" r="7" fill="#ffd34d" '+s+'/><text x="40" y="88" text-anchor="middle" font-size="8" font-weight="900" fill="#b97e00" font-family="Nunito,sans-serif">$</text>'
+      +'<circle cx="80" cy="84" r="7" fill="#ffd34d" '+s+'/><text x="80" y="88" text-anchor="middle" font-size="8" font-weight="900" fill="#b97e00" font-family="Nunito,sans-serif">$</text>'
+      +'<circle cx="60" cy="95" r="9" fill="#ffd34d" '+s+'/><text x="60" y="99.5" text-anchor="middle" font-size="10" font-weight="900" fill="#b97e00" font-family="Nunito,sans-serif">$</text></svg>';
+    if(id==="escudo") return open
+      +'<path d="M30 52 Q8 58 10 84 Q12 104 30 114 Q36 84 34 58 Z" fill="#2f6fed" '+s+'/>'
+      +'<path d="M90 52 Q112 58 110 84 Q108 104 90 114 Q84 84 86 58 Z" fill="#2f6fed" '+s+'/>'
+      +'<path d="M22 66 l4 4 l7 -8 M88 66 l4 4 l7 -8" fill="none" stroke="#ffd34d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+      +'<circle cx="60" cy="84" r="7" fill="#ffd34d" '+s+'/>'
+      +'<path d="M56.5 84 l2.6 2.6 L64 81" fill="none" stroke="#b97e00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    if(id==="jetpack") return open
+      +'<rect x="6" y="46" width="24" height="46" rx="11" fill="#ff6b57" '+s+'/>'
+      +'<rect x="90" y="46" width="24" height="46" rx="11" fill="#ff6b57" '+s+'/>'
+      +'<rect x="11" y="54" width="14" height="10" rx="4" fill="#ffd34d" '+s+'/>'
+      +'<rect x="95" y="54" width="14" height="10" rx="4" fill="#ffd34d" '+s+'/>'
+      +'<path d="M12 92 Q18 112 24 92 Q18 100 12 92 Z" fill="#ffb703" '+s+'/>'
+      +'<path d="M96 92 Q102 112 108 92 Q102 100 96 92 Z" fill="#ffb703" '+s+'/>'
+      +'<circle cx="18" cy="76" r="4" fill="#ffffff" opacity=".8"/><circle cx="102" cy="76" r="4" fill="#ffffff" opacity=".8"/></svg>';
     return "";
   }
+  /* Encaixe por pet: cada formato pede um ajuste de posição e escala
+     por peça (cabeça, rosto, pescoço, costas), pra roupinha sentar
+     certinha em todo mundo — do losango do Pix à juba do Leão. */
+  var OUTFIT_FIT = {
+    sol:        { cabeca:[0,-11,.94], rosto:[0,0,1],    pescoco:[0,5,1],    costas:[0,0,1.06] },
+    boleto:     { cabeca:[0,-5,.88],  rosto:[0,0,.96],  pescoco:[0,3,.94],  costas:[0,0,.9] },
+    calcu:      { cabeca:[0,-7,.9],   rosto:[0,1,.96],  pescoco:[0,7,.94],  costas:[0,0,.92] },
+    cofre:      { cabeca:[0,-15,.96], rosto:[0,1,1.03], pescoco:[0,9,1.04], costas:[0,2,1.1] },
+    promissoria:{ cabeca:[0,-5,.88],  rosto:[0,0,.96],  pescoco:[0,3,.94],  costas:[0,0,.9] },
+    razao:      { cabeca:[-4,-7,.9],  rosto:[8,3,.92],  pescoco:[5,3,.94],  costas:[-4,0,.92] },
+    leao:       { cabeca:[0,-13,1.06],rosto:[0,0,1],    pescoco:[0,7,1.04], costas:[0,0,1.12] },
+    duplicata:  { cabeca:[0,-5,.88],  rosto:[0,0,.96],  pescoco:[0,3,.94],  costas:[0,0,.9] },
+    planilha:   { cabeca:[0,-7,.92],  rosto:[0,2,.96],  pescoco:[0,5,.96],  costas:[0,0,.94] },
+    nota:       { cabeca:[0,-6,.85],  rosto:[0,0,.94],  pescoco:[0,3,.92],  costas:[0,0,.88] },
+    pix:        { cabeca:[0,-9,.8],   rosto:[0,7,.95],  pescoco:[0,11,.9],  costas:[0,4,.9] },
+    balancete:  { cabeca:[0,-5,.88],  rosto:[0,2,.96],  pescoco:[0,4,.94],  costas:[0,0,.9] },
+    extrato:    { cabeca:[0,-5,.88],  rosto:[0,2,.96],  pescoco:[0,4,.94],  costas:[0,0,.9] },
+    lumi:       { cabeca:[0,-11,.96], rosto:[0,0,1],    pescoco:[0,7,1],    costas:[0,0,1.04] }
+  };
+  var OUTFIT_SPARKLE = { coroa:1, aureola:1, asas:1, jetpack:1, colar:1, formatura:1, medalha:1, escudo:1 };
+  function outfitSVG(id, petId){
+    var html = outfitPaths(id);
+    if(!html) return "";
+    var item = outfitById(id);
+    var fit = (OUTFIT_FIT[petId] || {})[item ? item.slot : ""] || [0,0,1];
+    var dx = fit[0], dy = fit[1], sc = fit[2];
+    var transform = "translate("+(60+dx)+" "+(60+dy)+") scale("+sc+") translate(-60 -60)";
+    var sparkle = OUTFIT_SPARKLE[id]
+      ? '<path class="outfit-sparkle" d="M18 22 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2 Z" fill="#ffd34d"/>'
+        + '<path class="outfit-sparkle s2" d="M102 30 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6-4 -4-1.6 4-1.6 Z" fill="#ffe066"/>'
+      : "";
+    return html.replace(
+      '<svg class="outfit-layer" viewBox="0 0 120 120" aria-hidden="true">',
+      '<svg class="outfit-layer" viewBox="0 0 120 120" aria-hidden="true"><g transform="'+transform+'">'
+    ).replace(/<\/svg>$/, sparkle + "</g></svg>");
+  }
   var REACTION_SYMBOL = { happy:"♥", love:"♥", proud:"★", angry:"!", sad:"…",
-    curious:"?", thinking:"?", surprised:"!", sleepy:"Zzz", dizzy:"✦" };
+    curious:"?", thinking:"?", surprised:"!", sleepy:"Zzz", dizzy:"✦",
+    determined:"◆", shy:"♥" };
   var REACTION_NAME = { idle:"tranquilo", happy:"alegre", love:"apaixonado", proud:"orgulhoso",
     angry:"bravo", sad:"triste", curious:"curioso", thinking:"pensando",
-    surprised:"surpreso", sleepy:"sonolento", dizzy:"tonto" };
+    surprised:"surpreso", sleepy:"sonolento", dizzy:"tonto",
+    determined:"determinado", shy:"envergonhado" };
   function reactionBadge(mood){
     if(!mood || mood==="idle" || !REACTION_SYMBOL[mood]) return "";
     return '<span class="reaction-pop" aria-hidden="true">'+REACTION_SYMBOL[mood]+'</span>';
@@ -4833,7 +5497,7 @@ function startEngine(){
     var html = '<span class="char-art">' + charSVG(ch.id, mood);
     ["costas","pescoco","rosto","cabeca"].forEach(function(slot){
       var oid = player.equipped[slot];
-      if(oid) html += outfitSVG(oid);
+      if(oid) html += outfitSVG(oid, ch.id);
     });
     return html + reactionBadge(mood) + '</span>';
   }
@@ -4843,7 +5507,7 @@ function startEngine(){
       var oid = player.equipped[slot];
       var o = outfitById(outfitId);
       if(o && o.slot===slot) oid = outfitId;
-      if(oid) html += outfitSVG(oid);
+      if(oid) html += outfitSVG(oid, ch.id);
     });
     return html + reactionBadge("happy") + '</span>';
   }
@@ -4899,7 +5563,13 @@ function startEngine(){
     { id:"hard", nome:"Coragem de verdade", desc:"Joga uma partida do Modo HARD (15 perguntas complexas, sem poderes).", meta:1, recompensa:250,
       progresso:function(){ return player.stats.modes.hard||0; } },
     { id:"hard12", nome:"Lenda do HARD", desc:"Fecha 12+ acertos numa partida do Modo HARD e leva o bônus de 300 moedas.", meta:12, recompensa:600,
-      progresso:function(){ return player.stats.hardBest||0; } }
+      progresso:function(){ return player.stats.hardBest||0; } },
+    { id:"trilha36", nome:"Lenda da trilha", desc:"Conclui as 36 lições da trilha, até o Otto Extrato.", meta:36, recompensa:1000,
+      progresso:function(){ return Object.keys(player.fases).filter(function(k){ return player.fases[k] && player.fases[k].stars>0; }).length; } },
+    { id:"ajuda", nome:"Ajuda bem usada", desc:"Usa a ajuda da Lumi na trilha 5 vezes (começa em 3 moedas e dobra a cada uso na mesma fase).", meta:5, recompensa:150,
+      progresso:function(){ return player.stats.helpsUsed||0; } },
+    { id:"global", nome:"Nome no ranking global", desc:"Entra no ranking global com teu nome e XP.", meta:1, recompensa:100,
+      progresso:function(){ return player.stats.globalRanked ? 1 : 0; } }
   ];
   var BADGES = [
     { id:"primeiro", nome:"Primeiro lançamento", desc:"Acerta a primeira pergunta.",
@@ -4942,7 +5612,7 @@ function startEngine(){
       ok:function(){ return (player.stats.provasEqtAprovadas||0)>=1; } },
     { id:"turma", nome:"Turma do balanço", desc:"Adicionou um amigo no ranking.",
       ok:function(){ return (player.friends||[]).length>=1; } },
-    { id:"mapa", nome:"Mapa inteiro fechado", desc:"Concluiu as 24 lições da trilha e derrubou o Leão na revanche.",
+    { id:"mapa", nome:"Mapa inteiro fechado", desc:"Concluiu todas as lições da trilha e derrubou o Otto Extrato no chefão final.",
       ok:function(){ return Object.keys(player.fases).filter(function(k){ return player.fases[k] && player.fases[k].stars>0; }).length>=PHASES.length; } },
     { id:"entrevistado", nome:"Entrevistado", desc:"Jogou o modo Entrevista de Auditoria.",
       ok:function(){ return (player.stats.modes.entrevista||0)>=1; } },
@@ -4959,7 +5629,11 @@ function startEngine(){
     { id:"hard1", nome:"Sobreviveu ao HARD", desc:"Jogou uma partida do Modo HARD até o fim.",
       ok:function(){ return (player.stats.modes.hard||0)>=1; } },
     { id:"hard12", nome:"Lenda do HARD", desc:"Fechou 12+ acertos no Modo HARD. Respeito máximo do balanço.",
-      ok:function(){ return (player.stats.hardBest||0)>=12; } }
+      ok:function(){ return (player.stats.hardBest||0)>=12; } },
+    { id:"global1", nome:"Ranking global", desc:"Entrou no ranking global do jogo.",
+      ok:function(){ return !!player.stats.globalRanked; } },
+    { id:"ajudante", nome:"Cliente da Lumi", desc:"Usou a ajuda da trilha 10 vezes.",
+      ok:function(){ return (player.stats.helpsUsed||0)>=10; } }
   ];
 
   /* ==================== DIFICULDADE ==================== */
@@ -5014,7 +5688,17 @@ function startEngine(){
     {conta:"Reserva legal", verbo:"aumenta", resp:"C", n:2, exp:"Reserva é PL: aumenta com crédito."},
     {conta:"Aplicações financeiras", verbo:"aumentam", resp:"D", n:2, exp:"Aplicação é ativo: aplicou, debita."},
     {conta:"Provisão para férias", verbo:"aumenta", resp:"C", n:3, exp:"Provisão é obrigação estimada: passivo, aumenta com crédito."},
-    {conta:"Despesas antecipadas (seguro pago adiantado)", verbo:"aumentam", resp:"D", n:3, exp:"Pagou antes de consumir: é um direito (ativo). Vira despesa mês a mês."}
+    {conta:"Despesas antecipadas (seguro pago adiantado)", verbo:"aumentam", resp:"D", n:3, exp:"Pagou antes de consumir: é um direito (ativo). Vira despesa mês a mês."},
+    {conta:"Aluguéis a pagar", verbo:"aumenta", resp:"C", n:1, exp:"Aluguel a pagar é passivo: passivo aumenta com crédito."},
+    {conta:"Receita de serviços", verbo:"aumenta", resp:"C", n:1, exp:"Receita tem natureza credora: aumenta com crédito."},
+    {conta:"Terrenos", verbo:"aumenta", resp:"D", n:1, exp:"Terreno é imobilizado (ativo): comprou, debita."},
+    {conta:"Despesa com depreciação", verbo:"aumenta", resp:"D", n:2, exp:"Depreciação do mês é despesa: natureza devedora, aumenta com débito."},
+    {conta:"Marcas e patentes", verbo:"aumenta", resp:"D", n:2, exp:"Marca é intangível (ativo): aumenta com débito."},
+    {conta:"Juros a pagar", verbo:"aumenta", resp:"C", n:2, exp:"Juros apropriados e não pagos são dívida: passivo, credita."},
+    {conta:"Provisão para contingências", verbo:"aumenta", resp:"C", n:3, exp:"Provisão é obrigação provável estimada: passivo, aumenta com crédito."},
+    {conta:"Perdas estimadas em créditos", verbo:"aumenta", resp:"C", n:3, exp:"Retificadora de Clientes: fica no ativo, mas tem natureza credora."},
+    {conta:"Adiantamento de salários", verbo:"aumenta", resp:"D", n:3, exp:"Você pagou o funcionário antes: é um direito (ativo), debita."},
+    {conta:"Capital social", verbo:"diminui", resp:"D", n:3, exp:"Redução de capital: pra diminuir o PL (natureza credora), debita."}
   ];
 
   var LANCAMENTOS = [
@@ -5092,7 +5776,37 @@ function startEngine(){
      exp:"Férias se apropriam mês a mês (competência): despesa no débito, provisão (passivo) no crédito."},
     {cenario:"Pagamento de dividendos já declarados, pelo banco, no valor de", valor:"R$ 8.000", n:3,
      opcoes:[{d:"Dividendos a pagar",c:"Banco"},{d:"Despesa com dividendos",c:"Banco"},{d:"Banco",c:"Dividendos a pagar"},{d:"Lucros acumulados",c:"Banco"}],
-     exp:"Dividendo não é despesa: na declaração vira dívida, e no pagamento baixa Dividendos a pagar contra Banco."}
+     exp:"Dividendo não é despesa: na declaração vira dívida, e no pagamento baixa Dividendos a pagar contra Banco."},
+    {cenario:"A empresa pagou antecipadamente o seguro de 12 meses, pelo banco, no valor de", valor:"R$ 12.000", n:3,
+     opcoes:[{d:"Despesas antecipadas",c:"Banco"},{d:"Despesa de seguros",c:"Banco"},{d:"Banco",c:"Despesas antecipadas"},{d:"Despesa de seguros",c:"Seguros a pagar"}],
+     exp:"Pagou antes de consumir: nasce um direito (ativo). A despesa só aparece mês a mês, conforme o seguro é consumido."},
+    {cenario:"Apropriação de um mês do seguro pago antecipadamente, no valor de", valor:"R$ 1.000", n:3,
+     opcoes:[{d:"Despesa de seguros",c:"Despesas antecipadas"},{d:"Despesas antecipadas",c:"Despesa de seguros"},{d:"Despesa de seguros",c:"Banco"},{d:"Banco",c:"Receita de seguros"}],
+     exp:"Consumiu um mês de cobertura: a despesa nasce e o direito diminui. Banco não se mexe — já foi pago lá atrás."},
+    {cenario:"Baixa de uma máquina já totalmente depreciada, sem valor de venda, que custou", valor:"R$ 40.000", n:3,
+     opcoes:[{d:"Depreciação acumulada",c:"Máquinas e equipamentos"},{d:"Despesa de depreciação",c:"Máquinas e equipamentos"},{d:"Máquinas e equipamentos",c:"Depreciação acumulada"},{d:"Caixa",c:"Máquinas e equipamentos"}],
+     exp:"Na baixa, sai o bem e sai a depreciação acumulada dele: os dois saldos se anulam e o valor contábil já era zero."},
+    {cenario:"Constituição de provisão para uma contingência trabalhista provável, estimada em", valor:"R$ 15.000", n:3,
+     opcoes:[{d:"Despesa com provisões",c:"Provisão para contingências"},{d:"Provisão para contingências",c:"Banco"},{d:"Banco",c:"Provisão para contingências"},{d:"Despesa com provisões",c:"Capital social"}],
+     exp:"Saída provável e estimável: reconhece a despesa e a obrigação agora (CPC 25), mesmo sem pagar nada ainda."},
+    {cenario:"Pagamento, pelo banco, dos juros do empréstimo que já estavam apropriados, de", valor:"R$ 800", n:2,
+     opcoes:[{d:"Juros a pagar",c:"Banco"},{d:"Despesa financeira",c:"Banco"},{d:"Banco",c:"Juros a pagar"},{d:"Empréstimos a pagar",c:"Banco"}],
+     exp:"A despesa já nasceu na apropriação. Pagando, só baixa a dívida de juros: D Juros a pagar / C Banco."},
+    {cenario:"A empresa recebeu adiantado, via Pix, três meses de aluguel de um imóvel dela, no valor de", valor:"R$ 9.000", n:3,
+     opcoes:[{d:"Banco",c:"Aluguéis recebidos antecipadamente"},{d:"Banco",c:"Receita de aluguéis"},{d:"Aluguéis recebidos antecipadamente",c:"Banco"},{d:"Caixa",c:"Receita de vendas"}],
+     exp:"Recebeu antes de o mês passar: ainda não é receita, é obrigação de deixar o inquilino usar o imóvel. Receita nasce mês a mês."},
+    {cenario:"Apropriação de um mês do aluguel recebido antecipadamente, no valor de", valor:"R$ 3.000", n:3,
+     opcoes:[{d:"Aluguéis recebidos antecipadamente",c:"Receita de aluguéis"},{d:"Receita de aluguéis",c:"Aluguéis recebidos antecipadamente"},{d:"Banco",c:"Receita de aluguéis"},{d:"Despesa de aluguel",c:"Banco"}],
+     exp:"O mês passou, a receita se realiza: baixa a obrigação e reconhece a receita, sem mexer no banco."},
+    {cenario:"Compra de participação em outra empresa como investimento de longo prazo, pelo banco, de", valor:"R$ 40.000", n:2,
+     opcoes:[{d:"Investimentos",c:"Banco"},{d:"Despesa com investimentos",c:"Banco"},{d:"Banco",c:"Investimentos"},{d:"Estoques",c:"Banco"}],
+     exp:"Participação em outra empresa é ativo não circulante (investimentos), não despesa: trocou dinheiro por um direito de longo prazo."},
+    {cenario:"Cliente devolveu mercadorias compradas a prazo, e a venda foi estornada, no valor de", valor:"R$ 2.000", n:3,
+     opcoes:[{d:"Devolução de vendas",c:"Clientes"},{d:"Clientes",c:"Receita de vendas"},{d:"Estoques",c:"Clientes"},{d:"Devolução de vendas",c:"Banco"}],
+     exp:"Devolução estorna a receita (dedução da receita bruta) e diminui o direito em Clientes. O retorno ao estoque é outro lançamento: D Estoques / C CMV."},
+    {cenario:"Pagamento, pelo banco, da conta de energia do mês anterior que já estava apropriada, de", valor:"R$ 1.100", n:2,
+     opcoes:[{d:"Contas a pagar",c:"Banco"},{d:"Despesa de energia",c:"Banco"},{d:"Banco",c:"Contas a pagar"},{d:"Despesa de energia",c:"Receita de vendas"}],
+     exp:"A despesa nasceu no consumo. Pagando depois, só baixa a obrigação: D Contas a pagar / C Banco — sem despesa de novo."}
   ];
 
   var GRUPOS = [
@@ -5132,7 +5846,17 @@ function startEngine(){
     {conta:"Despesa de aluguel", grupo:"D", n:1, exp:"Gasto do período: despesa na DRE."},
     {conta:"CMV", grupo:"D", n:2, exp:"Custo da mercadoria vendida: deduz da receita na DRE."},
     {conta:"Despesa de salários", grupo:"D", n:1, exp:"Gasto com pessoal do mês: despesa na DRE."},
-    {conta:"Juros pagos (despesa financeira)", grupo:"D", n:2, exp:"Custo do dinheiro emprestado: despesa na DRE."}
+    {conta:"Juros pagos (despesa financeira)", grupo:"D", n:2, exp:"Custo do dinheiro emprestado: despesa na DRE."},
+    {conta:"Banco conta movimento", grupo:"AC", n:1, exp:"Dinheiro na conta do banco: ativo circulante, o mais líquido depois do caixa."},
+    {conta:"Terrenos", grupo:"ANC", n:1, exp:"Bem de uso duradouro: imobilizado, ativo não circulante (e terreno nem deprecia)."},
+    {conta:"Software de gestão próprio", grupo:"ANC", n:2, exp:"Sem forma física e de uso longo: intangível, ativo não circulante."},
+    {conta:"Juros a pagar", grupo:"P", n:2, exp:"Juros apropriados e não pagos são dívida: passivo."},
+    {conta:"Receita de aluguéis", grupo:"R", n:2, exp:"Aluguel que a empresa recebe é receita: vai pra DRE."},
+    {conta:"Despesa com depreciação", grupo:"D", n:2, exp:"O desgaste do bem no mês é despesa: vai pra DRE."},
+    {conta:"Reserva estatutária", grupo:"PL", n:2, exp:"Parcela do lucro guardada por regra do estatuto: fica no Patrimônio Líquido."},
+    {conta:"Perdas estimadas em créditos", grupo:"AC", n:3, exp:"Retificadora de Clientes: fica no ativo circulante, com saldo credor."},
+    {conta:"Provisão para contingências", grupo:"P", n:3, exp:"Obrigação provável estimada: passivo, mesmo sem valor exato."},
+    {conta:"Adiantamento de salários", grupo:"AC", n:3, exp:"Pagou o funcionário antes da hora: é um direito, ativo circulante."}
   ];
 
   /* ---- Modo novo: Ache o Erro (auditoria) ---- */
@@ -5178,7 +5902,31 @@ function startEngine(){
      exp:"Dividendo não é despesa: é distribuição do lucro. Na declaração, D Lucros acumulados / C Dividendos a pagar."},
     {cenario:"Devolução de mercadoria comprada a prazo: ache o erro:", n:3, errado:3,
      opcoes:[{d:"Fornecedores",c:"Estoques"},{d:"Estoques",c:"Fornecedores"},{d:"CMV",c:"Estoques"},{d:"Fornecedores",c:"Receita de vendas"}],
-     exp:"Devolver compra não gera receita: diminui a dívida e o estoque. D Fornecedores / C Estoques."}
+     exp:"Devolver compra não gera receita: diminui a dívida e o estoque. D Fornecedores / C Estoques."},
+    {cenario:"Venda com baixa de estoque: ache o lançamento errado:", n:2, errado:2,
+     opcoes:[{d:"Caixa",c:"Receita de vendas"},{d:"CMV",c:"Estoques"},{d:"Estoques",c:"Receita de vendas"},{d:"Clientes",c:"Receita de vendas"}],
+     exp:"Estoque não vira receita: na venda, a receita vem do cliente (Caixa ou Clientes) e o estoque sai pelo CMV."},
+    {cenario:"Seguro da loja na auditoria: um lançamento está errado:", n:3, errado:2,
+     opcoes:[{d:"Despesas antecipadas",c:"Banco"},{d:"Despesa de seguros",c:"Despesas antecipadas"},{d:"Despesa de seguros",c:"Receita de vendas"},{d:"Banco",c:"Receita de aluguéis"}],
+     exp:"Despesa de seguro nunca credita receita: o crédito é Despesas antecipadas (consumo) ou Banco/Contas a pagar (pagamento)."},
+    {cenario:"Empréstimo e juros: ache o lançamento que destoa:", n:3, errado:3,
+     opcoes:[{d:"Banco",c:"Empréstimos a pagar"},{d:"Despesa financeira",c:"Juros a pagar"},{d:"Juros a pagar",c:"Banco"},{d:"Despesa financeira",c:"Capital social"}],
+     exp:"Juros não aumentam o capital dos sócios: credita Juros a pagar (apropriação) ou Banco (pagamento)."},
+    {cenario:"Dividendos e reservas: qual lançamento está errado?", n:3, errado:3,
+     opcoes:[{d:"Lucros acumulados",c:"Dividendos a pagar"},{d:"Dividendos a pagar",c:"Banco"},{d:"Lucros acumulados",c:"Reserva legal"},{d:"Receita de vendas",c:"Dividendos a pagar"}],
+     exp:"Dividendo sai do lucro acumulado, não da receita do mês: D Lucros acumulados / C Dividendos a pagar."},
+    {cenario:"Devolução de cliente na revisão: ache o erro:", n:3, errado:3,
+     opcoes:[{d:"Devolução de vendas",c:"Clientes"},{d:"Estoques",c:"CMV"},{d:"Clientes",c:"Receita de vendas"},{d:"CMV",c:"Receita de vendas"}],
+     exp:"CMV não credita receita: o custo credita Estoques na venda, e na devolução o estoque volta debitando Estoques e creditando CMV."},
+    {cenario:"Imobilizado em auditoria: um lançamento está errado:", n:2, errado:3,
+     opcoes:[{d:"Depreciação acumulada",c:"Máquinas e equipamentos"},{d:"Despesa de depreciação",c:"Depreciação acumulada"},{d:"Máquinas e equipamentos",c:"Contas a pagar"},{d:"Receita de vendas",c:"Máquinas e equipamentos"}],
+     exp:"Baixar máquina não debita receita de vendas: a baixa debita Depreciação acumulada (e Caixa, se vender) e credita o bem."},
+    {cenario:"Folha e encargos: ache o lançamento errado:", n:2, errado:3,
+     opcoes:[{d:"Despesa de salários",c:"Salários a pagar"},{d:"Despesa com INSS",c:"INSS a recolher"},{d:"INSS a recolher",c:"Banco"},{d:"Salários a pagar",c:"Receita de vendas"}],
+     exp:"Pagar salário baixa a dívida contra Banco/Caixa — receita de vendas não tem nada a ver com a folha."},
+    {cenario:"Capital social de novo na mira: qual está errado?", n:2, errado:3,
+     opcoes:[{d:"Caixa",c:"Capital social"},{d:"Veículos",c:"Capital social"},{d:"Capital social",c:"Caixa"},{d:"Despesa de capital",c:"Caixa"}],
+     exp:"Não existe despesa de capital: sócio colocando dinheiro é PL, e redução de capital debita Capital social contra Caixa."}
   ];
 
   /* ---- Modo novo: Fecha a Conta ---- */
@@ -5230,7 +5978,37 @@ function startEngine(){
      exp:"CCL = AC − PC = 45.000 − 30.000 = R$ 15.000 de folga no curto prazo."},
     {pergunta:"Vendeu 200 unidades a R$ 25 cada, custo de R$ 15 por unidade. Lucro bruto total?", n:1,
      opcoes:["R$ 2.000","R$ 5.000","R$ 3.000","R$ 1.000"],
-     exp:"Receita 200×25 = 5.000; CMV 200×15 = 3.000; lucro bruto = R$ 2.000."}
+     exp:"Receita 200×25 = 5.000; CMV 200×15 = 3.000; lucro bruto = R$ 2.000."},
+    {pergunta:"Patrimônio Líquido de R$ 70.000 e Passivo de R$ 50.000. Qual é o Ativo total?", n:1,
+     opcoes:["R$ 120.000","R$ 20.000","R$ 70.000","R$ 35.000"],
+     exp:"Ativo = Passivo + PL = 50.000 + 70.000 = R$ 120.000."},
+    {pergunta:"Caixa começou com R$ 2.300, entraram R$ 5.700 e saíram R$ 6.100. Saldo final?", n:1,
+     opcoes:["R$ 1.900","R$ 14.100","R$ 3.700","R$ 800"],
+     exp:"2.300 + 5.700 − 6.100 = R$ 1.900."},
+    {pergunta:"Vendeu R$ 40.000 e o CMV foi R$ 26.000. Qual foi o lucro bruto?", n:2,
+     opcoes:["R$ 14.000","R$ 66.000","R$ 26.000","R$ 10.000"],
+     exp:"Lucro bruto = receita − CMV = 40.000 − 26.000 = R$ 14.000."},
+    {pergunta:"Ativo circulante de R$ 90.000 e passivo circulante de R$ 60.000. Qual é a liquidez corrente?", n:2,
+     opcoes:["1,5","0,67","30.000","2,5"],
+     exp:"Liquidez corrente = AC ÷ PC = 90.000 ÷ 60.000 = 1,5 — pra cada R$ 1 de dívida curta, há R$ 1,50 de ativo curto."},
+    {pergunta:"Ativo circulante de R$ 75.000 e passivo circulante de R$ 45.000. Capital circulante líquido?", n:2,
+     opcoes:["R$ 30.000","R$ 120.000","R$ 45.000","R$ 15.000"],
+     exp:"CCL = AC − PC = 75.000 − 45.000 = R$ 30.000 de folga de curto prazo."},
+    {pergunta:"Lucro do ano de R$ 80.000. Reserva legal de 5%: quanto vai pra reserva?", n:2,
+     opcoes:["R$ 4.000","R$ 8.000","R$ 400","R$ 16.000"],
+     exp:"5% × 80.000 = R$ 4.000, até a reserva atingir 20% do capital social."},
+    {pergunta:"Uma duplicata de R$ 10.000 foi paga à vista com 3% de desconto. Quanto a empresa recebeu?", n:2,
+     opcoes:["R$ 9.700","R$ 10.300","R$ 7.000","R$ 9.300"],
+     exp:"Desconto de 3% × 10.000 = R$ 300. Recebeu 10.000 − 300 = R$ 9.700."},
+    {pergunta:"Estoque inicial R$ 8.000, compras R$ 30.000, estoque final R$ 11.000. Qual foi o CMV?", n:3,
+     opcoes:["R$ 27.000","R$ 49.000","R$ 33.000","R$ 19.000"],
+     exp:"CMV = 8.000 + 30.000 − 11.000 = R$ 27.000."},
+    {pergunta:"Máquina de R$ 90.000, valor residual de R$ 10.000 e vida útil de 8 anos. Depreciação anual (linha reta)?", n:3,
+     opcoes:["R$ 10.000","R$ 11.250","R$ 8.000","R$ 12.500"],
+     exp:"Base depreciável = 90.000 − 10.000 = 80.000. Em 8 anos: R$ 10.000 por ano. Quem esquece o residual chega em 11.250."},
+    {pergunta:"Custos fixos de R$ 20.000 e margem de contribuição de R$ 25 por unidade. Ponto de equilíbrio em unidades?", n:3,
+     opcoes:["800 unidades","500 unidades","1.000 unidades","250 unidades"],
+     exp:"PE = custos fixos ÷ margem unitária = 20.000 ÷ 25 = 800 unidades pra empatar."}
   ];
 
   /* ---- Modo novo: Mito ou Verdade? ---- */
@@ -5274,7 +6052,27 @@ function startEngine(){
     {afirmacao:"Salários a pagar é uma conta do passivo.", resp:true, n:1,
      exp:"Verdade: é obrigação com os funcionários até o pagamento."},
     {afirmacao:"A DRE mostra o lucro de um período; o balanço mostra a foto numa data.", resp:true, n:2,
-     exp:"Verdade: DRE é filme (período), balanço patrimonial é foto (data)."}
+     exp:"Verdade: DRE é filme (período), balanço patrimonial é foto (data)."},
+    {afirmacao:"Comprar estoque a prazo aumenta o ativo e o passivo ao mesmo tempo.", resp:true, n:1,
+     exp:"Verdade: debita Estoques (ativo sobe) e credita Fornecedores (passivo sobe). O balanço cresce dos dois lados."},
+    {afirmacao:"Depreciação é uma despesa que não sai do caixa no mês em que é registrada.", resp:true, n:2,
+     exp:"Verdade: o dinheiro saiu na compra do bem. A depreciação só distribui esse custo ao longo da vida útil."},
+    {afirmacao:"O Patrimônio Líquido pode ficar negativo quando as dívidas passam do ativo.", resp:true, n:2,
+     exp:"Verdade: é o passivo a descoberto — a empresa deve mais do que tem. Sinal vermelho de continuidade."},
+    {afirmacao:"Numa parcela de empréstimo com juros, o valor inteiro da parcela é despesa.", resp:false, n:2,
+     exp:"Mito: despesa são só os juros. O principal apenas baixa a dívida, sem passar pela DRE."},
+    {afirmacao:"Conta retificadora do ativo tem saldo devedor, igual às outras contas do ativo.", resp:false, n:3,
+     exp:"Mito: retificadora tem natureza contrária — depreciação acumulada e perdas estimadas são credoras dentro do ativo."},
+    {afirmacao:"Provisão deve ser reconhecida mesmo quando a saída de recursos é apenas possível.", resp:false, n:3,
+     exp:"Mito: provisão pede saída provável e estimativa confiável (CPC 25). Só possível vira passivo contingente, divulgado em nota."},
+    {afirmacao:"Aluguel recebido adiantado só vira receita conforme os meses passam.", resp:true, n:3,
+     exp:"Verdade: até o mês passar, é obrigação (passivo). A receita se realiza com o uso do imóvel, mês a mês."},
+    {afirmacao:"Se o balancete fecha com débitos iguais a créditos, é garantia de que não há erro nenhum.", resp:false, n:3,
+     exp:"Mito: trocar a conta (debitar a errada) ou omitir um lançamento inteiro mantém o balancete batendo. Ele prova igualdade, não correção."},
+    {afirmacao:"Capital a integralizar reduz o capital social apresentado no balanço.", resp:true, n:3,
+     exp:"Verdade: é retificadora do PL — mostra quanto do capital prometido o sócio ainda não entregou."},
+    {afirmacao:"Despesa antecipada é passivo, porque o valor já foi pago.", resp:false, n:3,
+     exp:"Mito: pagou antes de consumir, virou direito (ativo). Passivo seria o contrário: consumiu e ainda não pagou."}
   ];
 
   /* ---- Modo novo: Reforma Tributária (IBS/CBS) ---- */
@@ -5320,7 +6118,31 @@ function startEngine(){
      exp:"Exportação não exporta imposto: imunidade com direito a manter e aproveitar os créditos — competitividade pro produto brasileiro lá fora."},
     {pergunta:"A emenda constitucional que aprovou a reforma tributária do consumo foi a:", n:3,
      opcoes:["EC 132/2023","EC 95/2016","EC 45/2004","EC 103/2019"],
-     exp:"A EC 132, de dezembro de 2023, criou o IBS, a CBS e o Imposto Seletivo. A regulamentação veio depois, com a Lei Complementar 214/2025."}
+     exp:"A EC 132, de dezembro de 2023, criou o IBS, a CBS e o Imposto Seletivo. A regulamentação veio depois, com a Lei Complementar 214/2025."},
+    {pergunta:"Em 2027, na transição da reforma, o que acontece com PIS, Cofins e IPI?", n:2,
+     opcoes:["PIS e Cofins são extintos e a CBS entra pra valer; o IPI vai a zero pra quase tudo","Nada muda até 2033","O ICMS é extinto de uma vez","A CBS é extinta e volta o PIS"],
+     exp:"2027 é a virada federal: CBS substitui PIS/Cofins e o IPI é zerado (exceto produtos da Zona Franca de Manaus), restando o Imposto Seletivo."},
+    {pergunta:"Quais setores têm regimes específicos de IBS/CBS na reforma?", n:2,
+     opcoes:["Serviços financeiros, planos de saúde e operações imobiliárias, entre outros","Supermercados e mercearias","Indústria têxtil e de calçados","Todo o comércio varejista"],
+     exp:"Atividades em que o valor agregado é difícil de medir por operação (financeiro, saúde, imóveis, combustíveis etc.) ganharam regimes específicos na LC 214/2025."},
+    {pergunta:"O Imposto Seletivo incide quantas vezes sobre o mesmo bem?", n:2,
+     opcoes:["Uma única vez na cadeia","Em todas as etapas, sem crédito","Só na exportação","Duas vezes: na indústria e no varejo"],
+     exp:"O seletivo é monofásico: incide uma vez só sobre o bem ou serviço prejudicial, sem gerar crédito nas etapas seguintes."},
+    {pergunta:"Pra aproveitar o crédito de IBS/CBS de uma compra, a empresa precisa, em regra:", n:2,
+     opcoes:["De documento fiscal idôneo e do imposto efetivamente recolhido (o split payment garante isso)","Só do comprovante de pagamento ao fornecedor","De autorização prévia da Receita pra cada compra","Apenas registrar a compra no estoque"],
+     exp:"Crédito amplo, mas com lastro: nota fiscal válida e recolhimento do imposto. É por isso que o split payment importa — ele garante o crédito do comprador."},
+    {pergunta:"Quem fixa as alíquotas de referência do IBS e da CBS?", n:3,
+     opcoes:["O Senado Federal, por resolução","Cada município, por lei própria","A Receita Federal, por instrução normativa","O Banco Central"],
+     exp:"As alíquotas de referência são fixadas por resolução do Senado, calculadas pra manter a carga atual. Estados e municípios podem ajustar suas parcelas do IBS dentro das regras."},
+    {pergunta:"Uma empresa do Simples Nacional, na reforma, pode:", n:3,
+     opcoes:["Optar por recolher IBS/CBS por fora do Simples, no regime regular, pra gerar crédito integral aos clientes","Ser obrigada a sair do Simples em 2027","Pagar IBS/CBS em dobro","Ficar isenta de emitir nota fiscal"],
+     exp:"O Simples continua existindo. A opção pelo regime regular de IBS/CBS faz sentido pra quem vende pra empresas que aproveitam crédito cheio."},
+    {pergunta:"O nanoempreendedor, criado pela reforma, é quem tem receita bruta anual de até:", n:3,
+     opcoes:["R$ 40.500 e fica fora do IBS/CBS","R$ 81.000 e paga alíquota cheia","R$ 360.000 e entra no regime regular","R$ 4,8 milhões e vira contribuinte comum"],
+     exp:"Até R$ 40.500 por ano (metade do limite do MEI), o nanoempreendedor não é contribuinte do IBS/CBS — formalização sem imposto sobre consumo."},
+    {pergunta:"Um serviço prestado a cliente de outro município: pelo princípio do destino, o IBS fica para:", n:3,
+     opcoes:["O município do destinatário do serviço","O município do prestador","O estado do prestador, sempre","A União, que redistribui depois sem critério"],
+     exp:"Destino: o imposto vai pra onde o serviço é consumido, ou seja, o domicílio do destinatário. Acaba a guerra do ISS entre municípios."}
   ];
 
   /* ---- Simulado CRC: questões autorais no estilo da banca (FGV), 5 alternativas,
@@ -5526,7 +6348,27 @@ function startEngine(){
      pergunta:"Sobre o sigilo profissional do contador (NBC PG 01), é correto afirmar que:",
      opcoes:["Deve ser mantido mesmo após o término do vínculo com o cliente, salvo hipóteses previstas em lei ou com autorização","Termina automaticamente quando o contrato é encerrado","Não se aplica a informações obtidas em auditoria","Pode ser quebrado para divulgar o trabalho nas redes sociais","Só vale para contadores com CRC ativo há mais de 5 anos"],
      exp:"Sigilo não tem prazo de validade com o fim do contrato. Só cede nas hipóteses legais ou com consentimento de quem tem direito à informação."}
-
+,
+    {tema:"CPC 16 · Estoques", n:2, pergunta:"Pelo CPC 16, o custo do estoque inclui:", opcoes:["Preço de compra, impostos não recuperáveis, frete e custos de transformação","Apenas o preço da nota fiscal","Preço de compra mais despesas de venda","Preço de compra mais despesas administrativas gerais"],
+     exp:"Custo é tudo pra deixar o estoque no local e na condição de venda: compra, tributos não recuperáveis, transporte e transformação. Venda e administração ficam fora."},
+    {tema:"CPC 27 · Imobilizado", n:2, pergunta:"Um item do imobilizado é baixado das demonstrações quando:", opcoes:["É vendido ou não se espera benefício econômico futuro do seu uso ou venda","Completa 5 anos de uso","Está totalmente depreciado, mesmo ainda em uso","O auditor pede a baixa"],
+     exp:"Baixa é por alienação ou fim dos benefícios futuros. Totalmente depreciado mas ainda produzindo continua no balanço, com valor contábil residual."},
+    {tema:"Reserva legal", n:2, pergunta:"A reserva legal deixa de ser constituída quando atinge:", opcoes:["20% do capital social","50% do lucro do ano","10% do capital social","100% do patrimônio líquido"],
+     exp:"Lei 6.404/76: 5% do lucro até a reserva legal alcançar 20% do capital social. Depois disso, não precisa constituir mais."},
+    {tema:"CPC 03 · Fluxo de caixa", n:3, pergunta:"Pelo CPC 03, os juros recebidos podem ser classificados como fluxo:", opcoes:["Operacional ou de investimento","Somente de financiamento","Somente operacional, sem escolha","Fora da DFC, direto no PL"],
+     exp:"Juros e dividendos recebidos: operacional ou investimento, à escolha consistente da entidade. Pagos: operacional ou financiamento."},
+    {tema:"CPC 25 · Ativo contingente", n:3, pergunta:"Um ativo contingente (ex.: processo que a empresa pode ganhar) é:", opcoes:["Não reconhecido; divulgado em nota quando a entrada de benefícios é provável","Reconhecido pelo valor esperado desde o início","Reconhecido só pelo valor mínimo","Lançado como receita antecipada"],
+     exp:"CPC 25 é assimétrico de propósito: perda provável reconhece, ganho só reconhece quando praticamente certo. Provável, divulga em nota."},
+    {tema:"CPC 47 · Receita", n:3, pergunta:"Garantia que dá ao cliente um serviço além de assegurar que o produto funciona é:", opcoes:["Uma obrigação de desempenho separada, com parte do preço alocada a ela","Despesa de marketing do período","Provisão genérica no passivo","Receita reconhecida integralmente na venda"],
+     exp:"Garantia-serviço é promessa separada: parte do preço fica diferida e vira receita ao longo do período da garantia."},
+    {tema:"CPC 48 · Perda esperada", n:3, pergunta:"Na abordagem simplificada do CPC 48 para contas a receber comerciais, a perda esperada é medida:", opcoes:["Pela perda esperada durante toda a vida do recebível, desde o início","Só depois de 90 dias de atraso","Apenas quando o cliente entra em recuperação judicial","Pelo percentual fixo de 1% das vendas"],
+     exp:"Recebível comercial sem componente de financiamento significativo: perda esperada de vida inteira desde o reconhecimento inicial, sem esperar o calote."},
+    {tema:"Análise · Liquidez seca", n:2, pergunta:"A liquidez seca se diferencia da corrente porque:", opcoes:["Exclui os estoques do ativo circulante","Exclui o caixa","Inclui o ativo não circulante","Usa só o patrimônio líquido"],
+     exp:"Seca = (AC − estoques) ÷ PC: testa se a empresa paga as dívidas curtas sem precisar vender o estoque."},
+    {tema:"CPC 26 · Apresentação", n:3, pergunta:"Compensar ativo com passivo no balanço é permitido:", opcoes:["Somente quando um pronunciamento exige ou permite","Sempre que os saldos forem com a mesma pessoa","Quando melhora a liquidez apresentada","Nunca, em hipótese alguma"],
+     exp:"Regra do CPC 26: não compensa, salvo exigência ou permissão de pronunciamento específico. Saldo com o mesmo terceiro não basta."},
+    {tema:"CPC 23 · Erros", n:3, pergunta:"Um erro material de período anterior descoberto agora deve ser corrigido:", opcoes:["Reapresentando os comparativos do período em que o erro ocorreu","Lançando tudo no resultado do período atual","Direto no capital social","Só em nota explicativa, sem mexer nos números"],
+     exp:"Erro material é correção retrospectiva: reapresenta os comparativos como se o erro nunca tivesse acontecido (CPC 23)."}
   ];
 
   /* ---- Desafio EQT: questões autorais no estilo da banca (FGV), 5 alternativas,
@@ -5712,7 +6554,27 @@ function startEngine(){
      pergunta:"Fraudes que envolvem conluio entre empregados são mais difíceis de detectar porque:",
      opcoes:["O conluio pode burlar controles que funcionariam contra uma pessoa agindo sozinha, inclusive falsificando evidências","Controles internos não se aplicam a grupos de empregados","A auditoria só examina documentos de uma pessoa por vez","O auditor é proibido de entrevistar empregados","Fraude em grupo sempre gera distorção imaterial"],
      exp:"Segregação de funções pressupõe pessoas agindo sozinhas. Com conluio, evidência pode ser fabricada de forma consistente — daí o ceticismo e a imprevisibilidade dos procedimentos."}
-
+,
+    {tema:"NBC TA 315", n:3, pergunta:"Na NBC TA 315 (R2), entender o sistema de controles internos da entidade serve principalmente para:", opcoes:["Avaliar o risco de distorção relevante e desenhar os procedimentos de auditoria","Substituir os testes substantivos","Emitir opinião sobre a eficácia dos controles","Dispensar o ceticismo profissional"],
+     exp:"Conhecer os controles alimenta a avaliação de riscos e o desenho da resposta. Opinião sobre controles só existe em trabalho específico pra isso."},
+    {tema:"NBC TA 330", n:3, pergunta:"Pela NBC TA 330, quando o risco avaliado é significativo, o auditor deve:", opcoes:["Executar procedimentos substantivos especificamente responsivos a esse risco","Confiar apenas nos testes de controle","Reduzir a amostra pela metade","Pedir pra administração assinar uma declaração e encerrar"],
+     exp:"Risco significativo exige resposta à altura: procedimentos substantivos desenhados pra ele, sem depender só de controle."},
+    {tema:"NBC TA 505", n:2, pergunta:"Se a administração se recusa a permitir uma confirmação externa que o auditor julga necessária, ele deve:", opcoes:["Indagar os motivos, avaliar o impacto nos riscos e considerar o efeito no relatório","Aceitar e seguir sem registrar nada","Enviar a confirmação escondido","Trocar a confirmação por uma declaração da própria administração"],
+     exp:"Recusa é sinal de alerta: avalia se há fraude ou limitação de escopo e o reflexo disso na opinião."},
+    {tema:"NBC TA 501", n:3, pergunta:"Se o inventário físico foi feito em data diferente do encerramento, o auditor deve:", opcoes:["Obter evidência sobre as movimentações entre a data da contagem e o fechamento","Aceitar o saldo sem procedimentos adicionais","Refazer a contagem no ano seguinte","Zerar o estoque por prudência"],
+     exp:"Contagem fora da data pede ponte: testar entradas e saídas entre a contagem e o balanço pra validar o saldo final."},
+    {tema:"NBC TA 520", n:2, pergunta:"Procedimento analítico substantivo é mais eficaz quando:", opcoes:["A relação entre os dados é previsível e os dados são confiáveis","O saldo é pequeno e sem importância","Não há dados do ano anterior","A administração garante que está certo"],
+     exp:"Analítico funciona onde há relação estável e previsível (ex.: receita × unidades). Sem previsibilidade, ele não substitui teste de detalhe."},
+    {tema:"NBC TA 530", n:3, pergunta:"Na amostragem estatística, o risco de amostragem é:", opcoes:["A possibilidade de a conclusão da amostra diferir da conclusão se fosse testada a população inteira","O erro de digitação do auditor","A chance de o cliente esconder documentos","O risco de a amostra ser grande demais"],
+     exp:"Amostra é retrato, não a população: sempre existe a chance de o retrato enganar. Aumentar a amostra reduz esse risco."},
+    {tema:"NBC TA 560", n:3, pergunta:"Fato descoberto após a data do relatório, que teria mudado a opinião, exige que o auditor:", opcoes:["Discuta com a administração, execute procedimentos e emita novo relatório, se as demonstrações forem alteradas","Ignore, porque o relatório já foi emitido","Apague o relatório antigo dos arquivos","Avise só verbalmente o conselho"],
+     exp:"NBC TA 560: fato novo relevante reabre o trabalho — novos procedimentos, nova data e novo relatório, com a administração alterando as demonstrações."},
+    {tema:"NBC TA 600", n:3, pergunta:"Na auditoria de grupo, o auditor do grupo é responsável por:", opcoes:["Direção, supervisão e execução do trabalho do grupo, incluindo o dos auditores de componentes","Apenas somar os relatórios dos componentes","Nada: cada componente responde sozinho","Só pela controladora"],
+     exp:"Quem assina o grupo responde pelo todo: define materialidade de componente, avalia o trabalho dos outros auditores e forma a opinião."},
+    {tema:"NBC TA 701", n:3, pergunta:"Os Principais Assuntos de Auditoria (PAA) são comunicados:", opcoes:["No relatório, para companhias abertas e quando exigido — sem substituir a opinião","Em carta separada e sigilosa ao banco","Somente quando a opinião é adversa","No lugar das notas explicativas"],
+     exp:"PAA conta o que mais exigiu atenção do auditor. Não é ressalva, não substitui nota nem opinião modificada."},
+    {tema:"NBC PA 400", n:2, pergunta:"Pelo Código de Ética (NBC PG 100 / PA 400), ameaça de interesse próprio à independência surge quando:", opcoes:["O auditor tem participação financeira no cliente auditado","O auditor conhece o ramo do cliente","A firma audita o mesmo cliente há 2 anos","O honorário é pago em dia"],
+     exp:"Dinheiro do auditor dentro do cliente é o exemplo clássico de interesse próprio: ameaça a objetividade e pode exigir salvaguardas ou recusa do trabalho."}
   ];
 
 
@@ -5798,7 +6660,23 @@ function startEngine(){
     {tema:"Entrevista · Plano de carreira", n:3,
      pergunta:"Entrevistador: “Onde você se vê em três anos?” Qual resposta fecha bem?",
      opcoes:["“Consolidado como assistente/analista de auditoria, com EQT no plano depois de ganhar experiência, e conhecido por conferir bem e documentar melhor ainda.”","“Em qualquer lugar que pague mais.”","“Não penso nisso.”","“Já como sócio da firma, com certeza.”"],
-     exp:"Resposta modelo: ambição com pé no chão — crescer na função, EQT depois da experiência e reputação de qualidade. É o plano que retém talento."}
+     exp:"Resposta modelo: ambição com pé no chão — crescer na função, EQT depois da experiência e reputação de qualidade. É o plano que retém talento."},
+    {tema:"Controladoria", n:2, pergunta:"O orçamento estourou 20% num departamento. Primeira atitude de um controller?", opcoes:["Entender a causa do desvio (preço, volume ou erro de lançamento) antes de cobrar alguém","Cortar 20% do orçamento do mês seguinte automaticamente","Culpar o gerente na reunião","Esconder o desvio no relatório"],
+     exp:"Desvio sem causa é só número. Controller bom separa efeito preço, volume e erro — aí sim propõe correção com o gestor."},
+    {tema:"Auditoria", n:2, pergunta:"Qual é a diferença central entre auditoria interna e externa?", opcoes:["A interna avalia processos e controles pra gestão; a externa opina sobre as demonstrações pra terceiros","A interna é feita por contadores e a externa, por advogados","A externa não usa amostragem","A interna só existe em empresa pública"],
+     exp:"Interna é braço da governança, focada em processo e risco. Externa é independente e opina sobre as demonstrações para o mercado."},
+    {tema:"Ética", n:2, pergunta:"Seu chefe pede pra você esconder um erro no fechamento. O que você faz?", opcoes:["Não escondo: explico o risco, proponho corrigir e, se insistirem, escalo pelos canais da empresa","Escondo, porque chefe é chefe","Escondo só se o valor for pequeno","Peço demissão na hora, sem conversar"],
+     exp:"Erro escondido vira problema maior. Postura certa: argumentar com o impacto, oferecer a correção e usar os canais formais se a pressão continuar."},
+    {tema:"Estoque", n:2, pergunta:"O inventário achou divergência grande no estoque. Por onde você começa a investigar?", opcoes:["Conferir contagem, movimentações recentes e possíveis baixas não lançadas (avaria, devolução, venda sem nota)","Ajustar o sistema pro número da contagem sem investigar","Demitir o estoquista","Ignorar se o valor for menor que o faturamento"],
+     exp:"Divergência tem causa: erro de contagem, movimentação sem registro ou perda. Investigar antes de ajustar é o que separa controle de maquiagem."},
+    {tema:"Fechamento", n:2, pergunta:"O fechamento mensal sempre atrasa. O que você proporia?", opcoes:["Calendário de fechamento com responsáveis e prazos, e conciliações feitas ao longo do mês","Trabalhar todo fim de semana","Pular as conciliações pra entregar rápido","Entregar sem revisar e corrigir depois"],
+     exp:"Fechamento bom é processo, não heroísmo: tarefas distribuídas no mês e conciliação contínua encurtam o prazo sem perder qualidade."},
+    {tema:"Sua experiência", n:1, pergunta:"Você tem experiência com mercado, não com escritório. Como isso ajuda na auditoria?", opcoes:["Conheço a operação real: compra, estoque, caixa e margem — sei onde o erro e a perda costumam morar","Não ajuda em nada","Ajuda porque mercado não tem controle","Só ajuda se a empresa for um supermercado"],
+     exp:"Quem viveu a operação enxerga o processo por trás do lançamento. Isso é repertório de auditoria interna, não desvantagem."},
+    {tema:"Inglês", n:1, pergunta:"A vaga pede inglês básico e o seu ainda está no começo. Melhor resposta?", opcoes:["Sou honesto sobre o nível atual e mostro que já estou estudando, com plano e prazo","Digo que sou fluente e torço pra não testarem","Desisto da vaga sem tentar","Digo que inglês não serve pra nada na área"],
+     exp:"Honestidade com plano vence blefe: recrutador testa, e ser pego exagerando fecha a porta. Mostrar evolução em curso mantém você no jogo."},
+    {tema:"Indicadores", n:3, pergunta:"A margem bruta caiu 3 pontos percentuais no trimestre. O que você investigaria primeiro?", opcoes:["Mix de vendas, aumento de custo de compra e descontos concedidos — nessa ordem de impacto","O salário do diretor","A cor da embalagem dos produtos","O número de funcionários do administrativo"],
+     exp:"Margem cai por preço, custo ou mix. Separar os três efeitos mostra onde agir: renegociar compra, rever desconto ou empurrar produto de margem maior."}
   ];
 
   /* ---- Modo HARD: só pergunta complexa, estilo banca pesada (FGV/EQT):
@@ -5964,7 +6842,27 @@ function startEngine(){
     {tema:"HARD · CPC 19 · Operação conjunta", n:3,
      pergunta:"Num negócio em conjunto em que as partes têm direitos sobre os ativos e obrigações pelos passivos da operação (operação conjunta, CPC 19), cada operador reconhece:",
      opcoes:["Sua parcela dos ativos, passivos, receitas e despesas da operação, linha a linha","O investimento pelo método de equivalência patrimonial","Apenas o resultado líquido da operação, como receita financeira","Os ativos integrais da operação, com contrapartida em passivo com o outro operador","Nada, até a distribuição dos lucros da operação"],
-     exp:"Operação conjunta dá direito direto aos ativos e obrigação pelos passivos: reconhece a própria parcela linha a linha. Equivalência patrimonial é para joint venture, onde o direito é sobre o patrimônio líquido do negócio."}
+     exp:"Operação conjunta dá direito direto aos ativos e obrigação pelos passivos: reconhece a própria parcela linha a linha. Equivalência patrimonial é para joint venture, onde o direito é sobre o patrimônio líquido do negócio."},
+    {tema:"CPC 16 · VRL", n:3, pergunta:"Estoque custou R$ 100, preço de venda estimado R$ 90, custos pra vender R$ 8. Pelo CPC 16, o estoque fica por:", opcoes:["R$ 82","R$ 90","R$ 100","R$ 92"],
+     exp:"Menor entre custo (100) e valor realizável líquido (90 − 8 = 82). A perda de R$ 18 vai pro resultado do período."},
+    {tema:"CPC 27 · Componentes", n:3, pergunta:"Uma máquina tem motor com vida útil bem menor que a estrutura. Pelo CPC 27, o motor deve:", opcoes:["Ser depreciado separadamente, como componente com vida útil própria","Seguir a vida útil da máquina inteira","Ser lançado como despesa na compra","Não ser depreciado"],
+     exp:"Componente significativo com vida útil diferente é depreciado à parte. Na troca do motor, baixa o antigo e capitaliza o novo."},
+    {tema:"CPC 47 · Alocação", n:3, pergunta:"Contrato de R$ 12.000 com equipamento (preço isolado R$ 10.000) e manutenção (isolada R$ 5.000). Quanto do preço vai pra manutenção?", opcoes:["R$ 4.000","R$ 5.000","R$ 2.000","R$ 6.000"],
+     exp:"Alocação proporcional: manutenção = 5.000 ÷ 15.000 × 12.000 = R$ 4.000. O desconto do pacote é rateado entre as obrigações."},
+    {tema:"CPC 48 · Perda esperada", n:3, pergunta:"Recebível de R$ 50.000, probabilidade de inadimplência de 4% e perda de 60% se inadimplir. Perda esperada simplificada:", opcoes:["R$ 1.200","R$ 2.000","R$ 3.000","R$ 500"],
+     exp:"50.000 × 4% × 60% = R$ 1.200. Perda esperada é probabilidade vezes severidade, não o pior caso."},
+    {tema:"Materialidade", n:3, pergunta:"Materialidade de execução e limite trivial servem, respectivamente, para:", opcoes:["Reduzir o risco de distorções não detectadas somarem algo material; e definir abaixo do que nem acumula","Aumentar os honorários; e encurtar o relatório","Substituir a materialidade geral; e dispensar testes","Definir o salário da equipe; e o prazo do trabalho"],
+     exp:"Execução é um colchão abaixo da materialidade geral. Trivial é o piso: distorção abaixo dele nem entra na lista de acumulação."},
+    {tema:"Amostragem", n:3, pergunta:"Numa amostra, achou distorção de R$ 2.000 numa população 20 vezes maior que a amostra. A distorção projetada é:", opcoes:["R$ 40.000","R$ 2.000","R$ 20.000","R$ 100"],
+     exp:"Projeção simples: 2.000 × 20 = R$ 40.000 estimados na população — e ainda se soma a margem de erro amostral pra concluir."},
+    {tema:"Lucro real", n:3, pergunta:"Lucro real de R$ 100.000 no trimestre. IRPJ com adicional de 10% sobre o que passar de R$ 60.000:", opcoes:["R$ 19.000","R$ 15.000","R$ 25.000","R$ 10.000"],
+     exp:"15% × 100.000 = 15.000, mais 10% × 40.000 (excedente) = 4.000. Total R$ 19.000, sem contar a CSLL."},
+    {tema:"JCP", n:3, pergunta:"Juros sobre capital próprio (JCP) são dedutíveis na apuração do lucro real porque:", opcoes:["São tratados como despesa financeira da empresa, com IRRF na fonte pro sócio","São dividendo disfarçado e não pagam imposto nenhum","Aumentam o capital social automaticamente","Substituem a reserva legal"],
+     exp:"JCP remunera o sócio com dedutibilidade pra empresa (dentro dos limites da TJLP e do lucro), retendo IRRF de 15% na fonte."},
+    {tema:"DuPont", n:3, pergunta:"No modelo DuPont, o ROE se decompõe em:", opcoes:["Margem líquida × giro do ativo × alavancagem financeira","Liquidez corrente × margem bruta","Receita × custo fixo × imposto","Giro de estoque × prazo médio de recebimento"],
+     exp:"ROE = margem × giro × alavancagem: mostra se o retorno vem de lucrar bem, girar rápido ou dever muito — três histórias bem diferentes."},
+    {tema:"Reforma · Crédito", n:3, pergunta:"Suponha alíquota hipotética de IBS/CBS de 25% por fora. Comprou insumo por R$ 8.000 líquidos de imposto e vendeu por R$ 12.000 líquidos. Imposto líquido a recolher:", opcoes:["R$ 1.000","R$ 3.000","R$ 2.000","R$ 5.000"],
+     exp:"Débito 25% × 12.000 = 3.000; crédito 25% × 8.000 = 2.000. Recolhe a diferença: R$ 1.000, que é 25% do valor agregado (4.000)."}
   ];
 
   var MODES = {
@@ -6021,7 +6919,15 @@ function startEngine(){
     {tema:"NBC TA 540 · Estimativas", n:3, dissertativa:true,
      pergunta:"A entidade reconhece provisão relevante para perdas de crédito esperadas com modelo complexo. Descreva os procedimentos do auditor sobre estimativas contábeis (NBC TA 540).",
      gabarito:"Pontos do gabarito: entender o processo da administração (método, premissas, dados); avaliar risco inerente (complexidade, subjetividade, incerteza de estimação); testar como a administração fez a estimativa (premissas razoáveis, dados íntegros, cálculo), desenvolver estimativa pontual/faixa própria ou testar eventos subsequentes; avaliar indicadores de viés da administração; envolver especialista se necessário; e concluir se a estimativa é razoável ou está distorcida, com divulgação adequada da incerteza.",
-     exp:"NBC TA 540: estimativa se audita pelo método, pelas premissas e pelos dados — de olho no viés da administração e na incerteza de estimação."}
+     exp:"NBC TA 540: estimativa se audita pelo método, pelas premissas e pelos dados — de olho no viés da administração e na incerteza de estimação."},
+    {tema:"NBC TA 260 · Comunicação", n:3, dissertativa:true,
+     pergunta:"Durante a auditoria, você identificou deficiência significativa de controle interno no processo de compras. A quem comunicar, como e o que a comunicação deve conter?",
+     gabarito:"Comunicar por escrito e tempestivamente aos responsáveis pela governança (e à administração, no nível apropriado). A comunicação descreve a deficiência e explica seus efeitos potenciais, sem opinar sobre a eficácia geral dos controles. Deficiência significativa é a que merece atenção da governança pela importância, não qualquer falha menor.",
+     exp:"NBC TA 265 trata das deficiências; a 260, da comunicação com a governança. Por escrito, tempestivo e com efeitos potenciais — esse é o trio que a banca procura."},
+    {tema:"NBC TA 501 · Inventário", n:3, dissertativa:true,
+     pergunta:"O estoque é material e a contagem física acontece no encerramento. Quais procedimentos o auditor executa em relação ao inventário?",
+     gabarito:"Acompanhar a contagem física (presença no inventário), avaliar as instruções e procedimentos da administração, observar a execução, inspecionar o estoque e fazer contagens-teste (do físico pro registro e do registro pro físico). Se não puder acompanhar por circunstância imprevista, contar em outra data e testar as movimentações do período intermediário.",
+     exp:"Presença, observação, inspeção e contagem-teste nos dois sentidos: é o roteiro da NBC TA 501 pra existência e condição do estoque."}
   ];
 
   var LEVELS = [
@@ -6121,14 +7027,47 @@ function startEngine(){
     { id:21, mundo:"Mundo 6 · Reta Final", nome:"Simulado CRC final",    mode:"crc",         diff:"dificil", count:15, premio:450 },
     { id:22, mundo:"Mundo 6 · Reta Final", nome:"Desafio EQT final",     mode:"eqt",         diff:"dificil", count:15, premio:500 },
     { id:23, mundo:"Mundo 6 · Reta Final", nome:"Auditoria final",       mode:"acheerro",    diff:"dificil", count:12, premio:550 },
-    { id:24, mundo:"Mundo 6 · Reta Final", nome:"Chefão supremo: Leão, a revanche", mode:"duelo", diff:"dificil", count:15, premio:800, boss:"leao" }
+    { id:24, mundo:"Mundo 6 · Reta Final", nome:"Chefão supremo: Leão, a revanche", mode:"duelo", diff:"dificil", count:15, premio:800, boss:"leao" },
+    { id:25, mundo:"Mundo 7 · Controladoria", nome:"Orçamento × realizado", mode:"entrevista", diff:"normal",  count:10, premio:550 },
+    { id:26, mundo:"Mundo 7 · Controladoria", nome:"Fecha a conta de controller", mode:"fechaconta", diff:"dificil", count:12, premio:600 },
+    { id:27, mundo:"Mundo 7 · Controladoria", nome:"Simulado CRC de mestre", mode:"crc", diff:"dificil", count:12, premio:650 },
+    { id:28, mundo:"Mundo 7 · Controladoria", nome:"Chefão: Pix, o Instantâneo", mode:"duelo", diff:"dificil", count:12, premio:800, boss:"pix" },
+    { id:29, mundo:"Mundo 8 · Auditoria Avançada", nome:"Desafio EQT de mestre", mode:"eqt", diff:"dificil", count:15, premio:700 },
+    { id:30, mundo:"Mundo 8 · Auditoria Avançada", nome:"Ache o erro impossível", mode:"acheerro", diff:"dificil", count:12, premio:750 },
+    { id:31, mundo:"Mundo 8 · Auditoria Avançada", nome:"Entrevista final", mode:"entrevista", diff:"dificil", count:12, premio:800 },
+    { id:32, mundo:"Mundo 8 · Auditoria Avançada", nome:"Chefona: Bia Balancete", mode:"duelo", diff:"dificil", count:15, premio:1000, boss:"balancete" },
+    { id:33, mundo:"Mundo 9 · Lenda do Balanço", nome:"Reforma completa", mode:"reforma", diff:"dificil", count:15, premio:900 },
+    { id:34, mundo:"Mundo 9 · Lenda do Balanço", nome:"Lançamentos de lenda", mode:"lancamentos", diff:"dificil", count:15, premio:950 },
+    { id:35, mundo:"Mundo 9 · Lenda do Balanço", nome:"Simulado final de lenda", mode:"crc", diff:"dificil", count:15, premio:1100 },
+    { id:36, mundo:"Mundo 9 · Lenda do Balanço", nome:"Chefão supremo: Otto Extrato", mode:"duelo", diff:"dificil", count:15, premio:1500, boss:"extrato" }
   ];
   function phaseById(id){
     for(var i=0;i<PHASES.length;i++) if(PHASES[i].id===id) return PHASES[i];
     return null;
   }
   function phaseStars(id){ return (player.fases[id] && player.fases[id].stars) || 0; }
-  function phaseUnlocked(id){ return id===1 || phaseStars(id-1) >= 1; }
+  /* Regra da trilha: pra abrir a próxima lição, precisa ter pelo
+     menos 80% das estrelas totais de TODAS as lições anteriores
+     (3 estrelas por lição). Lição já concluída nunca tranca de
+     novo — dá pra repetir as antigas pra subir as estrelas. */
+  function starsBefore(id){
+    var total = 0;
+    for(var i=1;i<id;i++) total += phaseStars(i);
+    return total;
+  }
+  function starsNeededFor(id){
+    if(id<=1) return 0;
+    return Math.ceil((id-1)*3*0.8);
+  }
+  function phaseUnlocked(id){
+    if(id===1 || phaseStars(id) > 0) return true;
+    return starsBefore(id) >= starsNeededFor(id);
+  }
+  function nextLockedPhase(){
+    for(var i=0;i<PHASES.length;i++)
+      if(!phaseUnlocked(PHASES[i].id)) return PHASES[i];
+    return null;
+  }
 
   var PRAISE = ["Isso aí!", "Lançamento perfeito!", "Balanço agradece!", "Na mosca!", "Contador nato!", "Fechou!"];
   var ENCOURAGE = ["Quase!", "Escapou essa…", "Não foi dessa vez", "Opa!"];
@@ -6365,6 +7304,15 @@ function startEngine(){
     }else if(id==="nota"){     // impressora térmica + bip de autorização
       noiseHit(.4,d,1800,.09,"bandpass");
       tone(1568,.12,d+.42,"square",.09); tone(2093,.26,d+.56,"square",.09);
+    }else if(id==="pix"){      // caiu em segundos: bip de confirmação
+      tone(1568,.08,d,"sine",.12); tone(2093,.1,d+.09,"sine",.12);
+      tone(2637,.22,d+.2,"sine",.1);
+    }else if(id==="balancete"){ // colunas batendo: dois tons iguais
+      tone(880,.16,d,"triangle",.12); tone(880,.16,d+.2,"triangle",.12);
+      tone(1319,.3,d+.4,"triangle",.11);
+    }else if(id==="extrato"){  // carimbo seco de conferido
+      noiseHit(.14,d,500,.4); tone(140,.18,d,"square",.13,70);
+      tone(587,.2,d+.24,"triangle",.1);
     }else if(id==="lumi"){     // lâmpada acendendo
       tone(1319,.18,d,"sine",.1); tone(1760,.22,d+.1,"sine",.1); tone(2637,.3,d+.2,"sine",.06);
     }else{
@@ -6392,6 +7340,11 @@ function startEngine(){
       tone(523,.3,d,"sine",.08,392); tone(392,.42,d+.28,"sine",.07,330);
     }else if(mood==="dizzy"){
       [880,740,880,622].forEach(function(f,i){ tone(f,.13,d+i*.11,"triangle",.1); });
+    }else if(mood==="determined"){
+      tone(392,.14,d,"square",.08); tone(523,.14,d+.13,"square",.08);
+      tone(784,.3,d+.27,"square",.09);
+    }else if(mood==="shy"){
+      tone(988,.18,d,"sine",.08,1175); tone(1175,.26,d+.2,"sine",.07,1047);
     }
   }
 
@@ -6450,7 +7403,10 @@ function startEngine(){
     leao:       { pitch:0.45, rate:0.96, volume:1,    tom:0.9 },
     duplicata:  { pitch:1.2,  rate:0.9,  volume:0.75, tom:1.04 },
     planilha:   { pitch:1.4,  rate:1.24, volume:1,    tom:1.05 },
-    nota:       { pitch:1.3,  rate:1.16, volume:1,    tom:1.04 }
+    nota:       { pitch:1.3,  rate:1.16, volume:1,    tom:1.04 },
+    pix:        { pitch:1.55, rate:1.3,  volume:1,    tom:1.08 },
+    balancete:  { pitch:1.15, rate:0.95, volume:0.95, tom:1.0 },
+    extrato:    { pitch:0.6,  rate:0.92, volume:1,    tom:0.95 }
   };
   function ehPet(id){
     for(var i=0;i<CHARACTERS.length;i++) if(CHARACTERS[i].id===id) return true;
@@ -7287,7 +8243,8 @@ function startEngine(){
     renderMenuChar();
     renderRanking();
     renderSeq(); renderCertificado();
-    toast("Pronto, "+nome+"! Teu nome já tá no ranking e os personagens vão te chamar assim.");
+    refreshGlobalRanking(true);
+    toast("Pronto, "+nome+"! Teu nome já tá no ranking — inclusive no global — e os personagens vão te chamar assim.");
     sndChar(currentChar().id); buzz(20); confetti();
     return true;
   }
@@ -7320,7 +8277,9 @@ function startEngine(){
     sad:"Tô tristinho sem partida, {nome}. Joga uma comigo?",
     sleepy:"Bocejo… me acorda com uma lição, {nome}?",
     dizzy:"Girei demais no provador, {nome}. Tô tonto!",
-    thinking:"Pensando aqui, {nome}: ativo aumenta com…?"
+    thinking:"Pensando aqui, {nome}: ativo aumenta com…?",
+    determined:"Determinado, {nome}! Hoje esse balanço fecha, custe o que custar.",
+    shy:"Ai, {nome}... você tocou em mim. Fiquei vermelhinho, mas adorei."
   };
   /* Clique no pet = frase DIFERENTE da anterior, sempre em voz alta.
      Cada pet tem uma fila embaralhada das falas dele: só repete uma
@@ -7565,7 +8524,11 @@ function startEngine(){
     if(!box) return;
     var totalStars = PHASES.reduce(function(a,ph){ return a+phaseStars(ph.id); },0);
     var doneCount = PHASES.filter(function(ph){ return phaseStars(ph.id)>=1; }).length;
-    $("phaseSummary").innerHTML = "<strong>"+doneCount+"/"+PHASES.length+" lições concluídas · "+totalStars+"/"+(PHASES.length*3)+" estrelas.</strong> Fecha cada lição com pelo menos metade dos acertos pra liberar a próxima. No fim de cada unidade tem chefão: duelo contra personagem!";
+    var lockedNext = nextLockedPhase();
+    var gateText = lockedNext
+      ? " Pra abrir a lição "+lockedNext.id+", precisa de <strong>"+starsNeededFor(lockedNext.id)+"★</strong> nas anteriores (80% do total) — você tem <strong>"+starsBefore(lockedNext.id)+"★</strong>, faltam <strong>"+(starsNeededFor(lockedNext.id)-starsBefore(lockedNext.id))+"★</strong>. Repete lições antigas pra subir as estrelas!"
+      : " Todas as lições estão abertas — agora é buscar as 3★ em cada uma!";
+    $("phaseSummary").innerHTML = "<strong>"+doneCount+"/"+PHASES.length+" lições concluídas · "+totalStars+"/"+(PHASES.length*3)+" estrelas.</strong> Cada lição vale até 3★ e a próxima só abre com <strong>80% das estrelas totais das anteriores</strong>."+gateText+" No fim de cada unidade tem chefão: duelo contra personagem!";
     var ICONS = {
       star:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>',
       check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>',
@@ -7573,7 +8536,7 @@ function startEngine(){
       trophy:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1c0 2.6 1.9 4.7 4.4 5A6 6 0 0 0 11 15.9V18H7v3h10v-3h-4v-2.1a6 6 0 0 0 3.6-2.9C19.1 12.7 21 10.6 21 8V7a2 2 0 0 0-2-2zM5 8V7h2v3.8C5.8 10.3 5 9.3 5 8zm14 0c0 1.3-.8 2.3-2 2.8V7h2z"/></svg>',
       book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg>'
     };
-    var UNIT_SUB = ["Débito, crédito e os primeiros lançamentos","IBS, CBS e a reforma tributária","CRC, EQT e o Leão da Receita","NBCs, riscos e opinião do auditor","IBS/CBS avançado e fechamento pesado","Reta final: CRC e EQT nível banca"];
+    var UNIT_SUB = ["Débito, crédito e os primeiros lançamentos","IBS, CBS e a reforma tributária","CRC, EQT e o Leão da Receita","NBCs, riscos e opinião do auditor","IBS/CBS avançado e fechamento pesado","Reta final: CRC e EQT nível banca","Orçamento, margem e indicadores","Risco, evidência e opinião do auditor","A reta final das lendas do balanço"];
     var OFFSETS = [0, 44, 68, 44, 0, -44, -68, -44];
     box.innerHTML = "";
     var mundoAtual = "", unitIdx = -1, pathEl = null, stepInUnit = 0;
@@ -7617,14 +8580,14 @@ function startEngine(){
         + '<span class="phase-meta">'
         + (unlocked
             ? MODES[ph.mode].titulo+" · "+DIFFS[ph.diff].nome+" · "+ph.count+" perguntas · prêmio "+ph.premio+" moedas"
-            : "Conclui a lição "+(ph.id-1)+" pra desbloquear")
+            : "Precisa de "+starsNeededFor(ph.id)+"★ nas anteriores (80%) · você tem "+starsBefore(ph.id)+"★ · faltam "+(starsNeededFor(ph.id)-starsBefore(ph.id))+"★")
         + '</span>';
       btn.setAttribute("aria-label", "Lição "+ph.id+": "+ph.nome+(unlocked ? "" : " (bloqueada)"));
       if(!unlocked) btn.setAttribute("aria-disabled", "true");
       btn.addEventListener("click", function(){
         if(!unlocked){
           sndNo(); buzz([30,40,30]);
-          toast("Essa lição ainda tá trancada, "+playerName()+"! Fecha a lição "+(ph.id-1)+" com pelo menos metade dos acertos pra liberar.");
+          toast("Lição "+ph.id+" trancada, "+playerName()+"! Precisa de "+starsNeededFor(ph.id)+"★ nas lições anteriores (80% do total) e você tem "+starsBefore(ph.id)+"★ — faltam "+(starsNeededFor(ph.id)-starsBefore(ph.id))+"★. Repete uma lição antiga e sobe as estrelas dela!");
           return;
         }
         sndStart(); buzz(16);
@@ -7667,7 +8630,7 @@ function startEngine(){
     });
     if(view==="inicio"){ renderMenuChar(); renderDica(); renderSeq(); }
     if(view==="trilha") renderMap();
-    if(view==="ranking") renderRanking();
+    if(view==="ranking"){ renderRanking(); refreshGlobalRanking(false); }
     if(view==="personagens") renderChars();
     if(view==="aprender") renderLadder();
     show(homeEl);
@@ -7874,6 +8837,136 @@ function startEngine(){
     });
   }
 
+
+  /* ==================== RANKING GLOBAL ====================
+     Todo mundo que joga esta versão entra na mesma classificação:
+     nome, XP, pet e estrelas da trilha, guardados no servidor.
+     Sem servidor (versão baixada), a seção explica e some da frente. */
+  var globalRank = { loading:false, lastFetch:0, data:null, error:false };
+  function rankingApi(){ return window.__FB_RANKING__ || null; }
+  function submitGlobalRanking(){
+    var api = rankingApi();
+    if(!api || !player.nome) return Promise.resolve(false);
+    return api.submit({
+      name: player.nome,
+      xp: Math.max(0, Math.min(999999, Math.round(player.xp||0))),
+      pet: player.personagem || "",
+      stars: trilhaEstrelas()
+    }).then(function(r){
+      if(r && r.ok) player.stats.globalRanked = true;
+      return !!(r && r.ok);
+    }).catch(function(){ return false; });
+  }
+  function initGlobalRankingUI(){
+    var panel = $("panel-ranking");
+    if(!panel || $("globalRankHead")) return;
+    var head = document.createElement("div");
+    head.className = "section-head";
+    head.id = "globalRankHead";
+    head.innerHTML = "<h2>Ranking global</h2>"
+      + "<p>Todo mundo que joga esta versão do <strong>Fecha o Balanço</strong> entra aqui: nome, XP, pet e estrelas da trilha. Teu recorde fica guardado — cobrança por erro não derruba tua posição.</p>";
+    var card = document.createElement("section");
+    card.className = "global-rank-card";
+    card.id = "globalRankCard";
+    card.setAttribute("aria-label", "Ranking global de jogadores");
+    var amigos = $("amigosHead");
+    if(amigos){ panel.insertBefore(head, amigos); panel.insertBefore(card, amigos); }
+    else { panel.appendChild(head); panel.appendChild(card); }
+    var jumpNav = panel.querySelector(".jump-nav");
+    if(jumpNav){
+      var jb = document.createElement("button");
+      jb.className = "jump-btn";
+      jb.textContent = "Ranking global";
+      jb.addEventListener("click", function(){ sndClick(); scrollToEl(head); });
+      var first = jumpNav.querySelector(".jump-btn");
+      if(first && first.nextSibling) jumpNav.insertBefore(jb, first.nextSibling);
+      else jumpNav.appendChild(jb);
+    }
+    renderGlobalRanking();
+  }
+  function renderGlobalRanking(){
+    var card = $("globalRankCard");
+    if(!card) return;
+    var api = rankingApi();
+    if(!api){
+      card.innerHTML = '<p class="friends-note">O ranking global mora na versão online do jogo (a do Muse). Nesta versão baixada, teu progresso fica neste aparelho — o ranking do escritório e dos amigos continua aqui em cima.</p>';
+      return;
+    }
+    if(!player.nome){
+      card.innerHTML = '<p class="friends-note">Escolhe teu <strong>nome de jogador</strong> no Início pra entrar no ranking global com teu XP, pet e estrelas. Sem nome, ninguém sabe quem é o lenda do balanço!</p>'
+        + '<button type="button" class="friends-btn primary" id="globalNameBtn">Escolher meu nome</button>';
+      var nb = $("globalNameBtn");
+      if(nb) nb.addEventListener("click", function(){
+        sndClick(); showView("inicio"); openNameEditor();
+        window.scrollTo({top:0, behavior:"smooth"});
+      });
+      return;
+    }
+    if(globalRank.loading && !globalRank.data){
+      card.innerHTML = '<p class="friends-note">Carregando o ranking global…</p>';
+      return;
+    }
+    if(globalRank.error && !globalRank.data){
+      card.innerHTML = '<p class="friends-note">Não consegui carregar o ranking global agora. Confere a conexão e tenta de novo.</p>'
+        + '<button type="button" class="friends-btn primary" id="globalRetryBtn">Tentar de novo</button>';
+      var rb = $("globalRetryBtn");
+      if(rb) rb.addEventListener("click", function(){ sndClick(); refreshGlobalRanking(true); });
+      return;
+    }
+    var data = globalRank.data;
+    if(!data){
+      card.innerHTML = '<p class="friends-note">Carregando o ranking global…</p>';
+      return;
+    }
+    var posText = data.myPosition
+      ? "Você está em <strong>"+data.myPosition+"º</strong> de "+data.total+(data.total===1?" jogador":" jogadores")+" no ranking global."
+      : "Teu nome entra no ranking assim que a partida fechar.";
+    var html = '<p class="friends-note">'+posText+' Atualiza sozinho a cada partida.</p>'
+      + '<div class="rank-list global-rank-list" aria-label="Classificação global">';
+    if(!data.entries.length)
+      html += '<p class="friends-note">Ninguém entrou ainda — seja o primeiro nome do ranking global!</p>';
+    data.entries.forEach(function(e, i){
+      var pet = e.pet ? charById(e.pet) : null;
+      var avatar = pet && pet.id===e.pet
+        ? '<span class="avatar" style="--char-bg:'+pet.cor+'">'+charArt(pet)+'</span>'
+        : '<span class="avatar" style="--char-bg:#dbe8ff">'+escHtml((e.name||"?").charAt(0).toUpperCase())+'</span>';
+      html += '<div class="rank-row'+(e.isMe ? " me" : "")+'">'
+        + '<span class="pos">'+(i+1)+'º</span>'+avatar
+        + '<span><span class="who">'+escHtml(e.name)+(e.isMe ? " (você)" : "")+'</span><br>'
+        + '<span class="sub">'+(pet ? escHtml(pet.nome)+" · " : "")+e.stars+'★ na trilha</span></span>'
+        + '<span class="pts">'+Number(e.xp||0)+' XP</span></div>';
+    });
+    html += '</div>'
+      + '<button type="button" class="friends-btn" id="globalRefreshBtn">Atualizar ranking</button>';
+    card.innerHTML = html;
+    var fb = $("globalRefreshBtn");
+    if(fb) fb.addEventListener("click", function(){ sndClick(); refreshGlobalRanking(true); });
+  }
+  function refreshGlobalRanking(force){
+    var api = rankingApi();
+    if(!api){ renderGlobalRanking(); return; }
+    var now = Date.now();
+    if(globalRank.loading) return;
+    if(!force && globalRank.data && now-globalRank.lastFetch < 15000){
+      renderGlobalRanking();
+      return;
+    }
+    globalRank.loading = true;
+    renderGlobalRanking();
+    submitGlobalRanking().then(function(){
+      return api.get();
+    }).then(function(data){
+      globalRank.data = data;
+      globalRank.error = false;
+      globalRank.lastFetch = Date.now();
+    }).catch(function(){
+      globalRank.error = true;
+    }).then(function(){
+      globalRank.loading = false;
+      renderGlobalRanking();
+    });
+  }
+
   /* ==================== COBRANÇA POR INATIVIDADE ==================== */
   function applyPenalty(xpLoss, coinLoss, motivo){
     var levelBefore = levelOf(player.xp);
@@ -7974,8 +9067,8 @@ function startEngine(){
     if(isHardMode(mode)) tempo = HARD_DIFF.tempo; // 12min30 pras 15 perguntas complexas
     else if(isProvaMode(mode)) tempo = 4*60*60; // 4 horas, igual à banca (CRC e EQT)
     else if(mode==="revisao") tempo = 0; // revisão: sem relógio, sem pressa
-    else if(cfg.tipo==="tempo") tempo = d.tempo + (ch.id==="razao" ? 15 : 0);
-    else if(player.dificuldade==="dificil") tempo = 120 + (ch.id==="razao" ? 15 : 0);
+    else if(cfg.tipo==="tempo") tempo = d.tempo + (ch.id==="razao" ? 15 : ch.id==="pix" ? 10 : 0);
+    else if(player.dificuldade==="dificil") tempo = 120 + (ch.id==="razao" ? 15 : ch.id==="pix" ? 10 : 0);
 
     var reviewQueue = mode==="revisao" ? buildReviewQueue() : null;
     if(mode==="revisao") pendingDaily = false;
@@ -7995,7 +9088,8 @@ function startEngine(){
       sessionXp:0, sessionCoins:0, errors:[], locked:false,
       timeLeft: tempo, tempoTotal: tempo, timerId:null,
       levelBefore: levelOf(player.xp), current:null,
-      shield:false, freeHintUsed:false, hintUsed:false, dobro:false, lumiUsed:false
+      shield:false, freeHintUsed:false, hintUsed:false, dobro:false, lumiUsed:false,
+      helpCost:3, helpUses:0, helpThisQ:0
     };
     if(cfg.tipo==="contagem" && mode!=="revisao") game.queue = game.queue.slice(0, game.total);
     pendingDaily = false;
@@ -8192,6 +9286,25 @@ function startEngine(){
     box.innerHTML = "";
     if(!game || isProvaMode(game.mode) || isHardMode(game.mode)) return; // banca e HARD não aceitam poder
 
+    /* Ajuda da trilha: só nas fases do mapa. Começa em 3 moedas,
+       dobra a cada uso dentro da mesma fase e reseta pra 3 na
+       próxima fase. Elimina opções erradas e acende a dica. */
+    if(game.phase){
+      var wrongsLeft = Array.prototype.slice.call($("options").querySelectorAll(".opt:not(:disabled)"))
+        .filter(function(b){ return b.dataset.correct!=="1"; }).length;
+      var helpBtn = document.createElement("button");
+      helpBtn.className = "powerup help-btn";
+      helpBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>'
+        + 'Ajuda da Lumi <span class="pu-count">'+game.helpCost+' moedas</span>';
+      helpBtn.disabled = game.locked || wrongsLeft===0 || player.moedas < game.helpCost;
+      helpBtn.setAttribute("aria-label", "Pedir ajuda da Lumi por "+game.helpCost+" moedas (dobra a cada uso nesta fase e reseta na próxima)");
+      helpBtn.title = player.moedas < game.helpCost
+        ? "Faltam moedas pra ajuda — ela custa "+game.helpCost+" agora"
+        : "Elimina opções erradas e mostra a dica. Próxima ajuda nesta fase: "+(game.helpCost*2)+" moedas. Na próxima fase volta pra 3.";
+      helpBtn.addEventListener("click", useTrailHelp);
+      box.appendChild(helpBtn);
+    }
+
     var defs = [
       {id:"dica", nome:"Dica", count: player.inventario.dica + (player.personagem==="promissoria" && !game.freeHintUsed ? 1 : 0),
        disabled: game.locked || game.hintUsed},
@@ -8273,6 +9386,48 @@ function startEngine(){
     updateChips();
   }
 
+  function useTrailHelp(){
+    if(!game || !game.phase || game.locked) return;
+    var custo = game.helpCost;
+    if(player.moedas < custo){
+      toast("Faltam "+(custo-player.moedas)+" moedas pra ajuda da Lumi, "+playerName()+"! Ela custa "+custo+" agora — acerta umas questões e volta.");
+      sndNo(); buzz([30,40,30]);
+      return;
+    }
+    var opts = $("options");
+    var wrongs = Array.prototype.slice.call(opts.querySelectorAll(".opt:not(:disabled)"))
+      .filter(function(b){ return b.dataset.correct!=="1"; });
+    if(!wrongs.length) return;
+    player.moedas -= custo;
+    game.sessionCoins -= custo;
+    game.helpUses++;
+    game.helpThisQ++;
+    game.helpCost = custo*2; // dobra a cada uso; reseta na próxima fase
+    player.stats.helpsUsed = (player.stats.helpsUsed||0)+1;
+    markPlayed();
+    var eliminadas = 0;
+    var soDica = wrongs.length===1 && opts.children.length<=2 && game.helpThisQ===1;
+    if(!soDica){
+      var quantas = wrongs.length===1 ? 1 : Math.ceil(wrongs.length/2);
+      shuffle(wrongs).slice(0, quantas).forEach(function(b){
+        b.disabled = true;
+        b.classList.add("eliminated");
+        eliminadas++;
+      });
+    }
+    var txt = $("gameAssistText");
+    if(txt) txt.innerHTML = "<strong>Lumi ajudou por "+custo+" moedas:</strong> "
+      + (eliminadas
+          ? "eliminei "+eliminadas+(eliminadas===1?" opção errada":" opções erradas")+". "
+          : "dessa vez só a dica, pra não entregar a resposta. ")
+      + escHtml(hintFor(game.current))
+      + " <strong>Próxima ajuda nesta fase: "+game.helpCost+" moedas</strong> (na próxima fase volta pra 3).";
+    setPetMood($("gameLumi"), "happy");
+    popPet($("gameLumi"));
+    sndCoin(); buzz(16);
+    renderHud(); updateChips();
+  }
+
   function hintFor(q){
     if(effMode()==="relampago")
       return "Pensa assim: essa conta é de ativo/despesa (natureza devedora) ou de passivo/PL/receita (credora)? E ela tá aumentando ou diminuindo?";
@@ -8307,6 +9462,7 @@ function startEngine(){
     game.current = game.queue[game.pos++];
     game.locked = false;
     game.hintUsed = false;
+    game.helpThisQ = 0;
     game.lumiUsed = false;
     var lh = $("lumiHintBtn"); if(lh) lh.disabled = isProvaMode(game.mode) || isHardMode(game.mode);
     $("stage").appendChild($("nextBtn"));
@@ -8579,9 +9735,9 @@ function startEngine(){
       var bonus = Math.min(game.streak-1, 5) * 2;
       if(ch.id==="cofre") bonus *= 2;
       var pontos = game.diff.pontos + bonus;
-      var xp = pontos + (ch.id==="sol" ? 1 : ch.id==="boleto" ? 2 : ch.id==="leao" ? 3 : ch.id==="nota" ? 2 : 0);
+      var xp = pontos + (ch.id==="sol" ? 1 : ch.id==="boleto" ? 2 : ch.id==="leao" ? 3 : ch.id==="nota" ? 2 : ch.id==="extrato" ? 4 : 0);
       var moedas = game.diff.moedas + Math.min(game.streak-1,5)
-        + (ch.id==="sol" ? 1 : ch.id==="calcu" ? 2 : ch.id==="leao" ? 3 : ch.id==="nota" ? 4 : 0);
+        + (ch.id==="sol" ? 1 : ch.id==="calcu" ? 2 : ch.id==="leao" ? 3 : ch.id==="nota" ? 4 : ch.id==="pix" ? 1 : ch.id==="extrato" ? 4 : 0);
       if(ch.id==="planilha") moedas = Math.ceil(moedas*1.25); // fórmula da Pina: +25%
       if(game.dobro){ moedas *= 2; game.dobro = false; }
       game.score += pontos;
@@ -8593,7 +9749,8 @@ function startEngine(){
       fb.className = "feedback show ok";
       fb.innerHTML = "<span class='fb-title'>"+pick(PRAISE)+
         " <span class='xp-gain'>+"+xp+" XP</span> <span class='coin-gain'>+"+moedas+" moedas</span></span>"+q.exp;
-      if(game.streak>=5){ say(ch.som+" "+pick(ch.sequencias), "em chamas", "happy"); sndChar(ch.id, .22); }
+      if(game.streak>=5){ say(ch.som+" "+pick(ch.sequencias), "em chamas", "happy"); sndChar(ch.id, .22); animarPet($("companionFace"), "pet-celebrate", 1600); }
+    if(game.streak>0 && game.streak%5===0 && !game.isReview) streakDance(game.streak);
       else if(game.streak>=3) say(ch.som+" "+pick(ch.acerto), "orgulhoso(a)", "proud");
       else say(ch.som+" "+pick(ch.acerto), "alegre", "happy");
       if(game.streak>=3){
@@ -8617,6 +9774,7 @@ function startEngine(){
       btn.insertAdjacentHTML("beforeend", "<span class='mark'>✗</span>");
       var stage = $("stage");
       stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake");
+      animarPet($("companionFace"), "pet-wiggle", 1200);
       sndNo();
       // COBRANÇA: errar custa pontos da partida, XP e moedas — e pode rebaixar a profissão.
       // Na Revisão dos Erros não há cobrança: é o modo de aprender com calma.
@@ -8626,9 +9784,12 @@ function startEngine(){
       game.score -= penPts;
       var duplicataPerdoou = ch.id==="duplicata" && !game.duplicataPerdaoUsed && !game.isReview && !shieldSaved;
       if(duplicataPerdoou) game.duplicataPerdaoUsed = true;
+      var penXpBase = isHardMode(game.mode) ? 15 : player.dificuldade==="dificil" ? 8 : player.dificuldade==="facil" ? 3 : 5;
+      var penCoinBase = isHardMode(game.mode) ? 10 : player.dificuldade==="dificil" ? 5 : player.dificuldade==="facil" ? 2 : 3;
+      var biaAjudou = ch.id==="balancete" && !shieldSaved && !game.isReview && !duplicataPerdoou;
+      if(biaAjudou){ penXpBase = Math.ceil(penXpBase/2); penCoinBase = Math.ceil(penCoinBase/2); }
       var pen = (shieldSaved || game.isReview || duplicataPerdoou) ? {xp:0, coins:0, demoted:null}
-        : applyPenalty(isHardMode(game.mode) ? 15 : player.dificuldade==="dificil" ? 8 : player.dificuldade==="facil" ? 3 : 5,
-                       isHardMode(game.mode) ? 10 : player.dificuldade==="dificil" ? 5 : player.dificuldade==="facil" ? 2 : 3, "erro");
+        : applyPenalty(penXpBase, penCoinBase, "erro");
       fb.className = "feedback show no";
       fb.innerHTML = "<span class='fb-title'>"+pick(ENCOURAGE)+
         " O certo é: "+correctLabel+"</span>"+q.exp
@@ -8638,7 +9799,8 @@ function startEngine(){
         +(pen.xp ? " · −"+pen.xp+" XP" : "")+(pen.coins ? " · −"+pen.coins+" moedas" : "")+"</span>")
         +(pen.demoted ? "<br><strong>REBAIXADO para "+pen.demoted+"! Acerta as próximas pra recuperar o cargo.</strong>" : "")
         +(shieldSaved ? "<br><strong>Teu escudo salvou a sequência de "+game.streak+" e segurou a perda de XP e moedas!</strong>" : "")
-        +(duplicataPerdoou ? "<br><strong>A Duda Duplicata negociou por você: esse erro não cobrou XP nem moedas (1 vez por partida).</strong>" : "");
+        +(duplicataPerdoou ? "<br><strong>A Duda Duplicata negociou por você: esse erro não cobrou XP nem moedas (1 vez por partida).</strong>" : "")
+        +(biaAjudou ? "<br><strong>A Bia Balancete achou a diferença antes da cobrança: XP e moedas cobrados só pela metade.</strong>" : "");
       say(shieldSaved ? "Ufa! O escudo segurou tua sequência. Lê a explicação e segue."
                       : game.isReview ? ch.som+" "+pick(ch.erro)
                       : ch.som+" Cobrança lançada! "+pick(ch.erro),
@@ -8798,9 +9960,14 @@ function startEngine(){
         if(premio){ player.moedas += premio; g.sessionCoins += premio; }
         player.fases[ph.id] = { stars: Math.max(antes,stars), best: Math.max(acc,(player.fases[ph.id]||{}).best||0) };
         sub += " Fase "+ph.id+" concluída com "+stars+(stars===1?" estrela":" estrelas")
-          +(premio ? " e +"+premio+" moedas de prêmio" : "")
-          +(ph.id<PHASES.length && antes===0 ? ". Fase "+(ph.id+1)+" desbloqueada no mapa!" : ".");
-        if(ph.id===PHASES.length && antes===0) sub += " Você fechou o mapa inteiro e derrubou o Leão. Controller de verdade!";
+          +(premio ? " e +"+premio+" moedas de prêmio" : "")+".";
+        if(ph.id<PHASES.length){
+          if(phaseUnlocked(ph.id+1) && phaseStars(ph.id+1)===0)
+            sub += " Fase "+(ph.id+1)+" desbloqueada no mapa — 80% das estrelas garantidos!";
+          else if(!phaseUnlocked(ph.id+1))
+            sub += " Pra abrir a fase "+(ph.id+1)+" precisa de "+starsNeededFor(ph.id+1)+"★ nas anteriores (80%) e você tem "+starsBefore(ph.id+1)+"★ — faltam "+(starsNeededFor(ph.id+1)-starsBefore(ph.id+1))+"★. Repete lições antigas pra subir as estrelas!";
+        }
+        if(ph.id===PHASES.length && antes===0) sub += " Você fechou o mapa inteiro e derrubou o Otto Extrato. Lenda do balanço!";
       }else{
         sub += " Fase "+ph.id+" não concluída: precisa de pelo menos metade dos acertos"+(g.duel?" e vencer o chefão":"")+". Tenta de novo pelo mapa!";
       }
@@ -8899,6 +10066,7 @@ function startEngine(){
       setTimeout(function(){ toast("Desafio do dia: faltou chegar nos 70%. Pode tentar de novo hoje!"); }, 350);
     }
     renderDaily();
+    submitGlobalRanking();
     show(endEl);
     renderHud(); renderRanking(); renderLadder(); renderErrors(); renderDifficulty();
     if((g.mode==="prova" && g.hits>=25) || (g.mode==="provaeqt" && g.hits>=15 && g.dissPontos>=30)){ sndWin(); sndChar(ch.id, .95); confetti(); }
@@ -9025,10 +10193,11 @@ function startEngine(){
       .filter(function(x){ return !!x; });
   }
   var MOOD_CLASSES = ["mood-happy","mood-love","mood-proud","mood-angry","mood-sad",
-    "mood-curious","mood-thinking","mood-surprised","mood-sleepy","mood-dizzy"];
+    "mood-curious","mood-thinking","mood-surprised","mood-sleepy","mood-dizzy",
+    "mood-determined","mood-shy"];
   function petArtHTML(id, outfits, mood){
     var html = '<span class="char-art">' + charSVG(id, mood);
-    (outfits||[]).forEach(function(oid){ html += outfitSVG(oid); });
+    (outfits||[]).forEach(function(oid){ html += outfitSVG(oid, id); });
     return html + reactionBadge(mood) + '</span>';
   }
   function renderPetStage(el){
@@ -9039,7 +10208,7 @@ function startEngine(){
     el.innerHTML = petArtHTML(st.id, st.outfits, st.mood)
       + (st.hint ? '<span class="pet-hint">toca pra reagir ♪</span>' : "");
   }
-  var REACTION_CYCLE = ["happy","curious","surprised","proud","love","angry","sad","sleepy","dizzy","thinking"];
+  var REACTION_CYCLE = ["happy","curious","surprised","proud","love","determined","angry","sad","shy","sleepy","dizzy","thinking"];
   function mountPet(el, id, outfits, kind, mood){
     if(!el) return;
     outfits = outfits || [];
@@ -9082,7 +10251,7 @@ function startEngine(){
   /* Animações do pet no palco (provador): giro, dança e cambalhota.
      Uma de cada vez, com o timer guardado — clicar de novo no meio
      recomeça limpo em vez de empilhar animação bugada. */
-  var PET_ANIMS = ["pet-spin","pet-dance","pet-flip","pet-pop"];
+  var PET_ANIMS = ["pet-spin","pet-dance","pet-flip","pet-pop","pet-jump","pet-wiggle","pet-celebrate"];
   function animarPet(el, classe, dur){
     if(!el) return;
     var art = el.querySelector ? el.querySelector(".char-art") : null;
@@ -9102,6 +10271,59 @@ function startEngine(){
   /* Pulinho de resposta no toque: o pet reage no mesmo instante do
      clique, enquanto a voz sai. */
   function popPet(el){ animarPet(el, "pet-pop", 480); }
+
+
+  /* ==================== DANÇA DA SEQUÊNCIA ====================
+     A cada 5 acertos seguidos, o pet que você tá usando invade a
+     tela dançando estilo Fortnite: coreografia articulada por
+     partes do corpo (braços no floss, perninhas marcando o passo,
+     corpo balançando e cabeça no ritmo), confetes e parabéns.
+     Toca na tela pra fechar; sozinha ela sai em poucos segundos. */
+  var streakDanceTimer = null;
+  function streakDance(streak){
+    var old = $("streakDance");
+    if(old && old.parentNode) old.parentNode.removeChild(old);
+    clearTimeout(streakDanceTimer);
+    var ch = currentChar();
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var overlay = document.createElement("div");
+    overlay.id = "streakDance";
+    overlay.className = "streak-dance" + (reduce ? " reduced" : "");
+    overlay.setAttribute("role", "status");
+    overlay.setAttribute("aria-label", "Parabéns! Sequência de "+streak+" acertos seguidos. "+ch.nome+" está dançando pra comemorar.");
+    var titulo = "PARABÉNS!".split("").map(function(letra, i){
+      return '<span style="--i:'+i+'">'+letra+'</span>';
+    }).join("");
+    var notas = "";
+    for(var i=0;i<10;i++)
+      notas += '<span class="dance-note" style="--i:'+i+'" aria-hidden="true">'+(i%2 ? "♫" : "♪")+'</span>';
+    overlay.innerHTML = notas
+      + '<div class="dance-card">'
+      + '<p class="dance-kicker">Sequência de '+streak+' acertos seguidos!</p>'
+      + '<h2 class="dance-title">'+titulo+'</h2>'
+      + '<div class="dance-stage mood-happy" style="--char-bg:'+ch.cor+'">'
+      + petArtHTML(ch.id, equippedIds(), "happy")
+      + '</div>'
+      + '<p class="dance-sub">'+escHtml(ch.nome)+' tá dançando pra comemorar contigo, '+escHtml(playerName())+'!</p>'
+      + '<p class="dance-hint">Toca pra continuar jogando</p>'
+      + '</div>';
+    document.body.appendChild(overlay);
+    var art = overlay.querySelector(".char-art");
+    if(art && !reduce) art.classList.add("pet-fortnite");
+    confetti();
+    if(!reduce){
+      setTimeout(confetti, 650);
+      setTimeout(confetti, 1350);
+    }
+    sndWin(); sndChar(ch.id, .5); buzz([30,50,30,50,70]);
+    function fechar(){
+      clearTimeout(streakDanceTimer);
+      overlay.classList.add("gone");
+      setTimeout(function(){ if(overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 320);
+    }
+    overlay.addEventListener("click", fechar);
+    streakDanceTimer = setTimeout(fechar, reduce ? 2000 : 3600);
+  }
 
   /* ==================== SISTEMA DE ERROS + MODO REVISÃO ====================
      Cada erro fica guardado com tema e contagem. O cartão "Onde
@@ -9470,6 +10692,32 @@ function startEngine(){
     sndChar(currentChar().id); sndMood("happy", .3); sndMood("proud", .95); buzz([16,40,16,40,24]);
     fittingDepois(1900, function(){ setPetMood($("fittingStage"), "happy"); });
   });
+  var jumpBtnEl = $("jumpBtn");
+  if(jumpBtnEl) jumpBtnEl.addEventListener("click", function(){
+    fittingLimpar();
+    setPetMood($("fittingStage"), "surprised");
+    animarPet($("fittingStage"), "pet-jump", 900);
+    sndChar(currentChar().id); sndMood("surprised", .3); buzz(18);
+    fittingDepois(950, function(){ setPetMood($("fittingStage"), "happy"); });
+  });
+  var wiggleBtnEl = $("wiggleBtn");
+  if(wiggleBtnEl) wiggleBtnEl.addEventListener("click", function(){
+    fittingLimpar();
+    setPetMood($("fittingStage"), "shy");
+    animarPet($("fittingStage"), "pet-wiggle", 1200);
+    sndChar(currentChar().id); sndMood("shy", .3); buzz([14,40,14]);
+    fittingDepois(1300, function(){ setPetMood($("fittingStage"), "happy"); });
+  });
+  var celebrateBtnEl = $("celebrateBtn");
+  if(celebrateBtnEl) celebrateBtnEl.addEventListener("click", function(){
+    fittingLimpar();
+    setPetMood($("fittingStage"), "determined");
+    animarPet($("fittingStage"), "pet-celebrate", 1600);
+    sndChar(currentChar().id); sndMood("determined", .3); sndMood("happy", .9);
+    confetti(); buzz([20,40,20,40,30]);
+    fittingDepois(1700, function(){ setPetMood($("fittingStage"), "proud"); });
+    fittingDepois(2800, function(){ setPetMood($("fittingStage"), "happy"); });
+  });
   var flipBtnEl = $("flipBtn");
   if(flipBtnEl) flipBtnEl.addEventListener("click", function(){
     fittingLimpar();
@@ -9779,14 +11027,14 @@ function startEngine(){
     card.innerHTML = '<h3 class="cert-title">Teu certificado '+(emitido?"emitido":"liberado")+'!</h3>'
       +'<p class="cert-sub">'+(emitido
           ? "Emitido em "+escHtml(dataCertificado())+". Baixa a imagem e guarda — ou emite de novo se trocar de nome ou de pet."
-          : "Você fechou as "+total+" lições e derrubou o Leão na revanche. Confere o diploma e emite o teu!")+'</p>'
+          : "Você fechou as "+total+" lições e derrubou o Otto Extrato no chefão final. Confere o diploma e emite o teu!")+'</p>'
       +'<div class="diploma" id="diploma">'
       +'<div class="diploma-inner">'
       +'<p class="diploma-kicker">Fecha o Balanço · Trilha de Contabilidade</p>'
       +'<h4>Certificado de Conclusão</h4>'
       +'<p class="diploma-text">Certificamos que</p>'
       +'<p class="diploma-name">'+escHtml(playerName())+'</p>'
-      +'<p class="diploma-text">concluiu as <strong>'+total+' lições</strong> da trilha — do primeiro lançamento ao chefão supremo, o Leão da Receita — com <strong>'+estrelas+' de '+(total*3)+' estrelas</strong>, no cargo de <strong>'+escHtml(cargo)+'</strong> ('+player.xp+' XP).</p>'
+      +'<p class="diploma-text">concluiu as <strong>'+total+' lições</strong> da trilha — do primeiro lançamento ao chefão supremo, o Otto Extrato — com <strong>'+estrelas+' de '+(total*3)+' estrelas</strong>, no cargo de <strong>'+escHtml(cargo)+'</strong> ('+player.xp+' XP).</p>'
       +'<div class="diploma-foot">'
       +'<span class="diploma-pet" style="--char-bg:'+ch.cor+'">'+charArt(ch,"proud")+'</span>'
       +'<span class="diploma-sign"><strong>'+escHtml(ch.nome)+'</strong><small>teu pet contador</small></span>'
@@ -9823,7 +11071,7 @@ function startEngine(){
   function textoCertificado(){
     return "Fechei a trilha inteira do Fecha o Balanço: "+PHASES.length+" lições, "
       +trilhaEstrelas()+" de "+(PHASES.length*3)+" estrelas, cargo de "
-      +LEVELS[levelOf(player.xp)].nome+" com "+player.xp+" XP — do primeiro lançamento ao Leão da Receita. Certificado emitido em "+dataCertificado()+".";
+      +LEVELS[levelOf(player.xp)].nome+" com "+player.xp+" XP — do primeiro lançamento ao Otto Extrato. Certificado emitido em "+dataCertificado()+".";
   }
   function copiarTextoCertificado(){
     var txt = textoCertificado();
@@ -10904,14 +12152,16 @@ function startEngine(){
   renderDica();
   renderSeq();
   renderCertificado();
+  initGlobalRankingUI();
+  if(player.nome) refreshGlobalRanking(true);
   idleTick();
   setTimeout(checarLembrete, 2600);
 })();
 
 }
 
-
 startEngine();
+
 // Versão pública (GitHub Pages): textos do cartão de download no jeitinho daqui.
 (function(){
   var b=document.getElementById("downloadGameBtn");
